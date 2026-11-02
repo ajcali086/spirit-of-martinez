@@ -17,7 +17,15 @@ import {
   settled,
 } from "./index";
 import { SERVICE_FILE } from "./types";
-import { audioToRerecord, checks, inUse, ingestedText, provisionalIds } from "./validate";
+import {
+  audioToRerecord,
+  checks,
+  inUse,
+  ingestedText,
+  provisionalIds,
+  quoteCarries,
+  spanHolds,
+} from "./validate";
 import PUBLISHED from "../data/published-text.json" with { type: "json" };
 import { corrections } from "../data/corrections.ts";
 
@@ -249,5 +257,18 @@ describe("model: H1 retrofit stages 1 to 5, records to corrections", () => {
   it("has no corrections yet, so nothing to re-record", () => {
     assert.deepEqual(corrections, []);
     assert.deepEqual(audioToRerecord(), []);
+  });
+
+  it("holds a claim only to a quote that is in its source and long enough to carry it", () => {
+    const source = "Frank Calicura flew his first mission on 3 March 1944.";
+    assert.ok(spanHolds(source, "  his first mission  "));
+    assert.ok(!spanHolds(source, "his last mission"));
+    assert.ok(!spanHolds(source, "F"));
+    assert.ok(!spanHolds(undefined, "his first mission"));
+    assert.ok(quoteCarries("his first mission", []));
+    assert.ok(quoteCarries("3 March 1944", []));
+    assert.ok(!quoteCarries("Calicura", []));
+    assert.ok(quoteCarries("Calicura", ["Calicura"]));
+    assert.ok(!quoteCarries("the", ["Calicura"]));
   });
 });

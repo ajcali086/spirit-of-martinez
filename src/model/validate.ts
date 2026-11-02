@@ -67,6 +67,28 @@ const names = (text: string, name: string) =>
     `(?<![A-Za-z])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?! Jr\\.)(?![A-Za-z])`,
   ).test(text);
 
+/** A quote stands on its own at 12 characters or 3 words; shorter, it must be exactly an entity's name. */
+const MIN_QUOTE_CHARS = 12;
+const MIN_QUOTE_WORDS = 3;
+
+/** The span rule: the trimmed quote is in its source word for word, and is more than one character. */
+export const spanHolds = (source: string | undefined, quote: string | undefined) => {
+  const q = (quote ?? "").trim();
+  return source !== undefined && q.length > 1 && source.includes(q);
+};
+
+/**
+ * Whether a quote is long enough to carry a claim. A verbatim surname matches
+ * almost any passage, so a short quote passes only when it is exactly one of
+ * `forms` (an entity's label or alias), where the name is the claim.
+ */
+export const quoteCarries = (quote: string | undefined, forms: string[]) => {
+  const q = (quote ?? "").trim();
+  return (
+    q.length >= MIN_QUOTE_CHARS || q.split(/\s+/).length >= MIN_QUOTE_WORDS || forms.includes(q)
+  );
+};
+
 const NUMBER_WORDS =
   "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(
     " ",
@@ -518,27 +540,30 @@ export const checks: { name: string; run: () => string[] }[] = [
     },
   },
   {
-    name: "every claim is quoted verbatim from its passage or plate, and what a plated record says is on its plate",
-    run: () =>
-      evidence.flatMap((l) => {
+    name: "every claim is quoted verbatim from its passage or plate, at enough length to carry it, and what a plated record says is on its plate",
+    run: () => {
+      const forms = entities.flatMap((e) => [e.label, ...e.aliases.map((a) => a.name)]);
+      return evidence.flatMap((l) => {
         const c = l.claim as { quote: string; plate?: string; chapter?: string; passage?: string };
         const source = c.plate
           ? photoList.find((p) => p.id === c.plate)?.caption
           : passageText({ chapter: c.chapter ?? "", passage: c.passage ?? "" });
         const r = records.find((x) => x.id === l.record);
         return [
+          ...fail(spanHolds(source, c.quote), `${l.id}: claim not verbatim in its source`),
           ...fail(
-            !!c.quote && !!source?.includes(c.quote),
-            `${l.id}: claim not verbatim in its source`,
+            quoteCarries(c.quote, forms),
+            `${l.id}: the quote "${(c.quote ?? "").trim()}" is too short to carry a claim (${MIN_QUOTE_CHARS} characters or ${MIN_QUOTE_WORDS} words, or exactly an entity's name)`,
           ),
           ...(l.says
             ? fail(
-                !!r?.plate && (plateText(r.plate) ?? "").includes(l.says),
+                !!r?.plate && spanHolds(plateText(r.plate), l.says),
                 `${l.id}: "${l.says}" not on ${l.record}'s plate`,
               )
             : []),
         ];
-      }),
+      });
+    },
   },
   {
     name: "every link is carried by a question or a settled entry, and every contradiction by a question",
