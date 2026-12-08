@@ -171,6 +171,11 @@ export const INDEX_META: Record<string, { title: string; description: string }> 
     description:
       "Four kinds of material sit behind every page. They do not agree with one another, and where they disagree the disagreement is stated rather than settled.",
   },
+  "/beta": {
+    title: "Beta readers wanted · Where Dust Meets Sky",
+    description:
+      "A novel by A. J. Calicura of an Italian immigrant family, the Spirit of Martinez, and a community in wartime. Read it before publication.",
+  },
 };
 
 export function sitePageMeta(path: string, image = "/og.jpg") {
