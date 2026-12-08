@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AircraftRouteImport } from './routes/aircraft'
+import { Route as BetaRouteImport } from './routes/beta'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BothStandRouteImport } from './routes/both-stand'
 import { Route as KeptRouteImport } from './routes/kept'
@@ -44,6 +45,11 @@ const AdminRoute = AdminRouteImport.update({
 const AircraftRoute = AircraftRouteImport.update({
   id: '/aircraft',
   path: '/aircraft',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetaRoute = BetaRouteImport.update({
+  id: '/beta',
+  path: '/beta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookRoute = BookRouteImport.update({
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
   '/aircraft': typeof AircraftRoute
+  '/beta': typeof BetaRoute
   '/book': typeof BookRoute
   '/both-stand': typeof BothStandRoute
   '/kept': typeof KeptRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
   '/aircraft': typeof AircraftRoute
+  '/beta': typeof BetaRoute
   '/book': typeof BookRoute
   '/both-stand': typeof BothStandRoute
   '/kept': typeof KeptRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
   '/aircraft': typeof AircraftRoute
+  '/beta': typeof BetaRoute
   '/book': typeof BookRoute
   '/both-stand': typeof BothStandRoute
   '/kept': typeof KeptRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/admin'
     | '/aircraft'
+    | '/beta'
     | '/book'
     | '/both-stand'
     | '/kept'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/admin'
     | '/aircraft'
+    | '/beta'
     | '/book'
     | '/both-stand'
     | '/kept'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/admin'
     | '/aircraft'
+    | '/beta'
     | '/book'
     | '/both-stand'
     | '/kept'
@@ -224,6 +236,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   AdminRoute: typeof AdminRoute
   AircraftRoute: typeof AircraftRoute
+  BetaRoute: typeof BetaRoute
   BookRoute: typeof BookRoute
   BothStandRoute: typeof BothStandRoute
   KeptRoute: typeof KeptRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/aircraft'
       fullPath: '/aircraft'
       preLoaderRoute: typeof AircraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beta': {
+      id: '/beta'
+      path: '/beta'
+      fullPath: '/beta'
+      preLoaderRoute: typeof BetaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book': {
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   AdminRoute: AdminRoute,
   AircraftRoute: AircraftRoute,
+  BetaRoute: BetaRoute,
   BookRoute: BookRoute,
   BothStandRoute: BothStandRoute,
   KeptRoute: KeptRoute,
