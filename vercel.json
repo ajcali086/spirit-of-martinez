@@ -33,6 +33,12 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "beta.spiritofmartinez.com" }],
+      "destination": "https://www.spiritofmartinez.com/beta",
+      "statusCode": 302
+    },
     { "source": "/home", "destination": "/archive", "statusCode": 301 },
     { "source": "/the-expanded-story", "destination": "/chapters", "statusCode": 301 },
     { "source": "/the-story", "destination": "/chapters", "statusCode": 301 },
