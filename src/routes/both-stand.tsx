@@ -22,7 +22,7 @@ function BothStandPage() {
   return (
     <SiteShell>
       <PageHero
-        kicker="The record"
+        kicker="Disagreements"
         title="Both Stand"
         dek="Where the records disagree, and are left in disagreement."
         image="/images/archive/chart7"

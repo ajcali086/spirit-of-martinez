@@ -314,7 +314,7 @@ export function MissionMap() {
           [
             ["all", "All 31"],
             ["combat", "Combat 28"],
-            ["humanitarian", "Chowhound 3"],
+            ["humanitarian", "Food drops 3"],
           ] as const
         ).map(([id, label]) => (
           <button

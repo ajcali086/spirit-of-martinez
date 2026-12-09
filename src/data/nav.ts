@@ -6,6 +6,6 @@ export const nav = [
   { href: "/aircraft", label: "Aircraft" },
   { href: "/archive", label: "Archive" },
   { href: "/sources", label: "Sources" },
-  { href: "/both-stand", label: "Both Stand" },
-  { href: "/kept", label: "What It Kept" },
+  { href: "/both-stand", label: "Disagreements" },
+  { href: "/kept", label: "The Word ‘Kept’" },
 ] as const;

@@ -51,9 +51,7 @@ function splitQuery(path: string) {
 export function assetUrl(path: string) {
   if (/^https?:\/\//i.test(path)) return path;
   const { file, query } = splitQuery(path);
-  const withExt = /\.(jpe?g|png|webp|gif|svg)$/i.test(file)
-    ? file
-    : `${file}.jpg`;
+  const withExt = /\.(jpe?g|png|webp|gif|svg)$/i.test(file) ? file : `${file}.jpg`;
   return `${absoluteUrl(withExt)}${query}`;
 }
 
@@ -77,7 +75,11 @@ export function plateOgImage(photo: {
 
 /** Chapter banners are not 1.91:1. Dedicated crops live at /images/og/{stem}.jpg. */
 export function bannerOgImage(src: string, alt: string) {
-  const stem = src.replace(/\.(jpe?g|png|webp)$/i, "").split("/").pop() ?? "og";
+  const stem =
+    src
+      .replace(/\.(jpe?g|png|webp)$/i, "")
+      .split("/")
+      .pop() ?? "og";
   return {
     image: `/images/og/${stem}.jpg`,
     imageWidth: 1200,
@@ -170,6 +172,16 @@ export const INDEX_META: Record<string, { title: string; description: string }> 
     title: "A note on sources · The Spirit of Martinez",
     description:
       "Four kinds of material sit behind every page. They do not agree with one another, and where they disagree the disagreement is stated rather than settled.",
+  },
+  "/both-stand": {
+    title: "Both Stand: where the records disagree · The Spirit of Martinez",
+    description:
+      "Every place the history leaves two records in disagreement, and why neither is settled.",
+  },
+  "/kept": {
+    title: "What It Kept: the word ‘kept’ · The Spirit of Martinez",
+    description:
+      "Every sentence in the chapters that uses the word kept, in the order the history tells it.",
   },
   "/beta": {
     title: "Beta readers wanted · Where Dust Meets Sky",

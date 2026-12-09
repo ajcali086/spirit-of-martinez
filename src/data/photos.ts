@@ -1419,7 +1419,7 @@ export const ingestedPhotos: Record<PhotoId, ArchivePhoto> = {
     kind: "photograph",
     maxWidth: "xl",
     source: {
-      label: "95th BG database — 44-6838",
+      label: "95th Bomb Group database — 44-6838",
       href: "https://95thbgdb.com/aircraft/314",
     },
   },
@@ -1437,7 +1437,7 @@ export const ingestedPhotos: Record<PhotoId, ArchivePhoto> = {
     kind: "photograph",
     maxWidth: "lg",
     source: {
-      label: "95th BG database — 44-6838",
+      label: "95th Bomb Group database — 44-6838",
       href: "https://95thbgdb.com/aircraft/314",
     },
   },
