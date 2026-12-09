@@ -1,21 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { CopyLink } from "@/components/CopyLink";
 
+/**
+ * A citation: plain lead, the italic work, plain tail, then the address.
+ * The address is the real URL, so copying the citation copies a working
+ * link; it wraps with CSS, not with hidden characters.
+ */
 export function CiteThis({
-  credit,
-  title,
-  dated = "",
+  lead,
   work,
+  tail,
   url,
-  displayUrl,
   shareTitle,
 }: {
-  credit: string;
-  title: string;
-  dated?: string;
+  lead: string;
   work: string;
+  tail: string;
   url: string;
-  displayUrl: string;
   shareTitle: string;
 }) {
   return (
@@ -27,12 +28,11 @@ export function CiteThis({
         <CopyLink url={url} title={shareTitle} />
       </div>
       <p className="mt-3 font-display text-lg leading-relaxed text-ink-soft">
-        {credit}. <em>{title}</em>
-        {dated}. {work}.
+        {lead}
+        <em>{work}</em>
+        {tail}
       </p>
-      <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
-        {displayUrl}
-      </p>
+      <p className="mt-2 font-sans text-sm leading-relaxed break-all text-muted">{url}</p>
       <Link
         to="/sources"
         className="mt-4 inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-feather uppercase hover:text-ink"

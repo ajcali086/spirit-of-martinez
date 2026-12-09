@@ -1710,20 +1710,19 @@ export function isPhotoId(id: string): id is PhotoId {
 }
 
 
+/** Title-cases a credit word by word. A dot inside a word (Newspapers.com) is not a word break. */
 export function displayCredit(credit: string) {
-  return credit.replace(/\b([a-z])/g, (ch) => ch.toUpperCase());
+  return credit.replace(/(^|\s)([a-z])/g, (_, gap: string, ch: string) => gap + ch.toUpperCase());
 }
 
+/** Credit. “Plate title,” date. *The Spirit of Martinez*. */
 export function citePhoto(photo: ArchivePhoto) {
-  const url = canonicalUrl(`/archive/${photo.id}`);
-  const dated = photo.date ? `, ${photo.date}` : "";
+  const title = photo.date ? `“${photo.title},” ${photo.date}.` : `“${photo.title}.”`;
   return {
-    credit: displayCredit(photo.credit),
-    title: photo.title,
-    dated,
+    lead: `${displayCredit(photo.credit)}. ${title} `,
     work: "The Spirit of Martinez",
-    url,
-    displayUrl: url.replace(/\//g, "/\u200b"),
+    tail: ".",
+    url: canonicalUrl(`/archive/${photo.id}`),
   };
 }
 

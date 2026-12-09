@@ -39,7 +39,7 @@ export const Route = createFileRoute("/archive/$id")({
         ...head.meta,
         {
           name: "citation",
-          content: `${cite.credit}. ${cite.title}${cite.dated}. ${cite.work}. ${cite.url}`,
+          content: `${cite.lead}${cite.work}${cite.tail} ${cite.url}`,
         },
       ],
     };
@@ -256,12 +256,10 @@ function ArchiveObjectPage() {
           </p>
 
           <CiteThis
-            credit={cite.credit}
-            title={cite.title}
-            dated={cite.dated}
+            lead={cite.lead}
             work={cite.work}
+            tail={cite.tail}
             url={cite.url}
-            displayUrl={cite.displayUrl}
             shareTitle={`${photo.title} — The Spirit of Martinez`}
           />
         </div>

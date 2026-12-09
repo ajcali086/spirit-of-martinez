@@ -23,7 +23,18 @@ function ChaptersIndex() {
         compact
       />
       <ContinueCard />
-      <ol className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <p className="mx-auto max-w-3xl px-4 pt-10 text-fog sm:px-6 sm:pt-12">
+        New here? Start with{" "}
+        <Link
+          to="/chapters/$slug"
+          params={{ slug: "mission-one" }}
+          className="text-brass underline-offset-4 hover:text-paper hover:underline"
+        >
+          Chapter 9, Mission One
+        </Link>{" "}
+        — Chemnitz, the first morning.
+      </p>
+      <ol className="mx-auto max-w-3xl px-4 pt-6 pb-12 sm:px-6 sm:pb-16">
         {chapters.map((ch) => (
           <li key={ch.slug} className="border-b border-rule">
             <Link

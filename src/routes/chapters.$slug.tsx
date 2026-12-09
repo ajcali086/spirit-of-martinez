@@ -465,12 +465,10 @@ function ChapterPage() {
               );
             })}
             <CiteThis
-              credit={cite.credit}
-              title={cite.title}
-              dated={cite.dated}
+              lead={cite.lead}
               work={cite.work}
+              tail={cite.tail}
               url={cite.url}
-              displayUrl={cite.displayUrl}
               shareTitle={`Chapter ${chapter.number}, ${chapter.title} — The Spirit of Martinez`}
             />
           </div>
