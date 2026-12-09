@@ -18,7 +18,7 @@ const NOVEL = "Where Dust Meets Sky";
 const EMAIL = "beta@spiritofmartinez.com";
 
 const duties = [
-  "Read an advance copy, about 108,000 words.",
+  "Read an advance copy, about 106,000 words.",
   "Share honest, constructive feedback.",
   "Comment on story, characters, pacing and historical clarity.",
 ];

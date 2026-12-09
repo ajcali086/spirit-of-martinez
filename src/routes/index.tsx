@@ -66,14 +66,15 @@ function Home() {
                   Read the history
                   <ArrowRight className="size-4" />
                 </Link>
-                <Link
-                  to="/chapters/$slug"
-                  params={{ slug: "mission-one" }}
-                  className="inline-flex min-h-12 items-center px-2 text-sm tracking-[0.14em] text-fog uppercase hover:text-paper"
-                >
-                  Start at the first morning
-                </Link>
               </div>
+              <Link
+                to="/chapters/$slug"
+                params={{ slug: "mission-one" }}
+                className="stagger-in mt-4 block max-w-sm py-2 text-sm leading-relaxed text-fog hover:text-paper"
+              >
+                New here? <span className="text-brass">Start with Chapter 9</span> — Chemnitz, the
+                first morning.
+              </Link>
               <BetaHeroLink />
               <HomeMusic />
             </div>
@@ -95,29 +96,104 @@ function Home() {
         </div>
       </section>
 
+      <section className="border-b border-rule bg-ink py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="kicker">The History</p>
+              <h2 className="mt-3 font-display text-3xl text-paper sm:text-4xl">
+                Fifteen chapters
+              </h2>
+            </div>
+            <Link
+              to="/chapters"
+              className="inline-flex min-h-11 items-center text-[0.72rem] tracking-[0.16em] text-brass uppercase"
+            >
+              Read the history
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {featured.map((ch) => (
+              <Link
+                key={ch.slug}
+                to="/chapters/$slug"
+                params={{ slug: ch.slug }}
+                className="group overflow-hidden bg-ink-soft transition-transform duration-150 ease-out hover:-translate-y-0.5"
+              >
+                <div className="aspect-16/9 overflow-hidden">
+                  <SiteImage
+                    src={ch.image}
+                    alt={ch.imageAlt}
+                    sizes={SIZES.chapterCard}
+                    className={cn(
+                      "size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                      ch.imagePosition === "top" && "object-top",
+                    )}
+                  />
+                </div>
+                <div className="p-5">
+                  <p className="text-[0.68rem] tracking-[0.2em] text-brass uppercase">
+                    {ch.number === 9 ? "Start here · " : ""}
+                    Chapter {String(ch.number).padStart(2, "0")} · {ch.years}
+                    {ch.audio ? " · Listen" : ""}
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl text-paper group-hover:text-brass">
+                    {ch.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                    {ch.dek}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-b border-rule">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
           <p className="kicker">Read + listen</p>
           <h2 className="mt-3 max-w-2xl font-display text-3xl text-paper sm:text-4xl">
-            The text follows
+            Listen as you read
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-fog">
-            Every chapter has a synthetic reading that stays with you as you
-            move. Start with{" "}
-            <Link
-              to="/chapters/$slug"
-              params={{ slug: "mission-one" }}
-              className="text-brass underline-offset-4 hover:underline"
-            >
-              Chapter 9
-            </Link>
-            {" "}
-            — Chemnitz, the first morning.
+            Every chapter has a synthetic reading that stays with you as you move.
           </p>
         </div>
       </section>
 
-      <section className="border-b border-rule bg-ink-soft">
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
+        <p className="kicker">A family archive</p>
+        <h2 className="mt-4 font-display text-3xl text-paper sm:text-4xl">
+          The family kept the objects. The institutions kept the numbers.
+        </h2>
+        <div className="mt-8 space-y-5 font-display text-lg leading-relaxed text-fog">
+          <p>
+            Frank Calicura learned to fly on a strip of dragged fill his eldest
+            brother built beside the Southern Pacific tracks, four blocks from
+            the house of seventeen children. The Army scored him a pilot on a
+            stanine, not a logbook. In the last winter of the European war he
+            took a Fortress named for Martinez over Chemnitz, Swinemünde,
+            Hamburg, and Kiel — and then, with the same bomb bay, over a Dutch
+            field marked with bedsheets.
+          </p>
+          <p>
+            This site is the history that came out of the footlocker: certificates,
+            a cartoon woodpecker, nine wallets stamped for the Pacific, a jacket
+            with one bomb too many, and a scrapbook Joyce numbered in pencil
+            after he came home.
+          </p>
+        </div>
+        <Link
+          to="/archive"
+          className="mt-8 inline-flex min-h-11 items-center gap-2 text-[0.72rem] tracking-[0.16em] text-brass uppercase hover:text-paper"
+        >
+          Enter the archive
+          <ArrowRight className="size-3.5" />
+        </Link>
+      </section>
+
+      <section className="border-y border-rule bg-ink-soft">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -212,40 +288,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <p className="kicker">A family archive</p>
-        <h2 className="mt-4 font-display text-3xl text-paper sm:text-4xl">
-          The family kept the objects. The institutions kept the numbers. They do not always agree.
-        </h2>
-        <div className="mt-8 space-y-5 font-display text-lg leading-relaxed text-fog">
-          <p>
-            Frank Calicura learned to fly on a strip of dragged fill his eldest
-            brother built beside the Southern Pacific tracks, four blocks from
-            the house of seventeen children. The Army scored him a pilot on a
-            stanine, not a logbook. In the last winter of the European war he
-            took a Fortress named for Martinez over Chemnitz, Swinemünde,
-            Hamburg, and Kiel — and then, with the same bomb bay, over a Dutch
-            field marked with bedsheets.
-          </p>
-          <p>
-            This site is the history that came out of the footlocker: certificates,
-            a cartoon woodpecker, nine wallets stamped for the Pacific, a jacket
-            with one bomb too many, and a scrapbook Joyce numbered in pencil
-            after he came home.
-          </p>
-        </div>
-        <Link
-          to="/archive"
-          className="mt-8 inline-flex min-h-11 items-center gap-2 text-[0.72rem] tracking-[0.16em] text-brass uppercase hover:text-paper"
-        >
-          Enter the archive
-          <ArrowRight className="size-3.5" />
-        </Link>
-      </section>
-
-      <BetaBand />
-
-      <section className="border-y border-rule bg-ink-soft py-16 sm:py-20">
+      <section className="bg-ink-soft py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <p className="kicker">Horham, 1945</p>
           <h2 className="mt-3 font-display text-3xl text-paper sm:text-4xl">
@@ -253,86 +296,33 @@ function Home() {
           </h2>
           <PhotoPlate id="crew" className="mt-8 mb-0" />
         </div>
-      </section>
-
-      <section className="border-t border-rule bg-ink py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="kicker">The History</p>
-              <h2 className="mt-3 font-display text-3xl text-paper sm:text-4xl">
-                Fifteen chapters
-              </h2>
-            </div>
-            <Link
-              to="/chapters"
-              className="inline-flex min-h-11 items-center text-[0.72rem] tracking-[0.16em] text-brass uppercase"
-            >
-              Read the history
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {featured.map((ch) => (
-              <Link
-                key={ch.slug}
-                to="/chapters/$slug"
-                params={{ slug: ch.slug }}
-                className="group overflow-hidden bg-ink-soft transition-transform duration-150 ease-out hover:-translate-y-0.5"
-              >
-                <div className="aspect-16/9 overflow-hidden">
-                  <SiteImage
-                    src={ch.image}
-                    alt={ch.imageAlt}
-                    sizes={SIZES.chapterCard}
-                    className={cn(
-                      "size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]",
-                      ch.imagePosition === "top" && "object-top",
-                    )}
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="text-[0.68rem] tracking-[0.2em] text-brass uppercase">
-                    {ch.number === 9 ? "Start here · " : ""}
-                    Chapter {String(ch.number).padStart(2, "0")} · {ch.years}
-                    {ch.audio ? " · Listen" : ""}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl text-paper group-hover:text-brass">
-                    {ch.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-                    {ch.dek}
-                  </p>
-                </div>
-              </Link>
+        <div className="mx-auto mt-16 max-w-6xl px-4 sm:mt-20 sm:px-6">
+          <p className="kicker">Crew no. 8</p>
+          <h2 className="mt-3 font-display text-3xl text-paper sm:text-4xl">
+            Nine names on the same paper
+          </h2>
+          <ul className="mt-8 divide-y divide-rule border-y border-rule">
+            {crew.map((m) => (
+              <li key={m.id}>
+                <Link
+                  to="/crew/$id"
+                  params={{ id: m.id }}
+                  className="flex min-h-14 flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between"
+                >
+                  <span className="font-display text-xl text-paper">{m.name}</span>
+                  <span className="text-[0.72rem] tracking-[0.14em] text-muted uppercase">
+                    {m.role} · {m.hometown}
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <p className="kicker">Crew no. 8</p>
-        <h2 className="mt-3 font-display text-3xl text-paper sm:text-4xl">
-          Nine names on the same paper
-        </h2>
-        <ul className="mt-8 divide-y divide-rule border-y border-rule">
-          {crew.map((m) => (
-            <li key={m.id}>
-              <Link
-                to="/crew/$id"
-                params={{ id: m.id }}
-                className="flex min-h-14 flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between"
-              >
-                <span className="font-display text-xl text-paper">{m.name}</span>
-                <span className="text-[0.72rem] tracking-[0.14em] text-muted uppercase">
-                  {m.role} · {m.hometown}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <BetaBand />
 
-      <section className="relative overflow-hidden border-t border-rule">
+      <section className="relative overflow-hidden">
         <SiteImage
           src="/images/chowhound-banner.jpg"
           alt="A modern composite of the food drops: the mill at Utrecht, bomb bay doors open, a ration crate, food for liberated peoples"
