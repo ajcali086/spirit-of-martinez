@@ -22,6 +22,7 @@ import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as ArchiveIndexRouteImport } from './routes/archive.index'
 import { Route as ArchiveIdRouteImport } from './routes/archive.$id'
+import { Route as BetaApplyRouteImport } from './routes/beta_.apply'
 import { Route as ChaptersIndexRouteImport } from './routes/chapters.index'
 import { Route as ChaptersSlugRouteImport } from './routes/chapters.$slug'
 import { Route as CrewIndexRouteImport } from './routes/crew.index'
@@ -92,6 +93,11 @@ const ArchiveIdRoute = ArchiveIdRouteImport.update({
   path: '/archive/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BetaApplyRoute = BetaApplyRouteImport.update({
+  id: '/beta_/apply',
+  path: '/beta/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChaptersIndexRoute = ChaptersIndexRouteImport.update({
   id: '/chapters/',
   path: '/chapters/',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
   '/archive/$id': typeof ArchiveIdRoute
+  '/beta/apply': typeof BetaApplyRoute
   '/chapters/$slug': typeof ChaptersSlugRoute
   '/crew/$id': typeof CrewIdRoute
   '/archive/': typeof ArchiveIndexRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
   '/archive/$id': typeof ArchiveIdRoute
+  '/beta/apply': typeof BetaApplyRoute
   '/chapters/$slug': typeof ChaptersSlugRoute
   '/crew/$id': typeof CrewIdRoute
   '/archive': typeof ArchiveIndexRoute
@@ -165,6 +173,7 @@ export interface FileRoutesById {
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
   '/archive/$id': typeof ArchiveIdRoute
+  '/beta_/apply': typeof BetaApplyRoute
   '/chapters/$slug': typeof ChaptersSlugRoute
   '/crew/$id': typeof CrewIdRoute
   '/archive/': typeof ArchiveIndexRoute
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/timeline'
     | '/archive/$id'
+    | '/beta/apply'
     | '/chapters/$slug'
     | '/crew/$id'
     | '/archive/'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/timeline'
     | '/archive/$id'
+    | '/beta/apply'
     | '/chapters/$slug'
     | '/crew/$id'
     | '/archive'
@@ -224,6 +235,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/timeline'
     | '/archive/$id'
+    | '/beta_/apply'
     | '/chapters/$slug'
     | '/crew/$id'
     | '/archive/'
@@ -244,6 +256,7 @@ export interface RootRouteChildren {
   SourcesRoute: typeof SourcesRoute
   TimelineRoute: typeof TimelineRoute
   ArchiveIdRoute: typeof ArchiveIdRoute
+  BetaApplyRoute: typeof BetaApplyRoute
   ChaptersSlugRoute: typeof ChaptersSlugRoute
   CrewIdRoute: typeof CrewIdRoute
   ArchiveIndexRoute: typeof ArchiveIndexRoute
@@ -344,6 +357,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchiveIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/beta_/apply': {
+      id: '/beta_/apply'
+      path: '/beta/apply'
+      fullPath: '/beta/apply'
+      preLoaderRoute: typeof BetaApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chapters/': {
       id: '/chapters/'
       path: '/chapters'
@@ -388,6 +408,7 @@ const rootRouteChildren: RootRouteChildren = {
   SourcesRoute: SourcesRoute,
   TimelineRoute: TimelineRoute,
   ArchiveIdRoute: ArchiveIdRoute,
+  BetaApplyRoute: BetaApplyRoute,
   ChaptersSlugRoute: ChaptersSlugRoute,
   CrewIdRoute: CrewIdRoute,
   ArchiveIndexRoute: ArchiveIndexRoute,

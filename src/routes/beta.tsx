@@ -16,7 +16,6 @@ export const Route = createFileRoute("/beta")({
 
 const NOVEL = "Where Dust Meets Sky";
 const EMAIL = "beta@spiritofmartinez.com";
-const APPLY = `mailto:${EMAIL}?subject=${encodeURIComponent(`Beta reader: ${NOVEL}`)}`;
 
 const duties = [
   "Read an advance copy, about 108,000 words.",
@@ -138,15 +137,15 @@ function BetaPage() {
               Applications open
             </h2>
             <p className="mt-4 leading-relaxed text-fog">
-              Write a line about yourself and what draws you to the book. Copies go out as the
-              edition comes together.
+              A short questionnaire and a confidentiality agreement, signed online. Copies go out as
+              the edition comes together.
             </p>
-            <a
-              href={APPLY}
+            <Link
+              to="/beta/apply"
               className="mt-6 inline-flex min-h-11 items-center bg-brass px-6 text-[0.75rem] tracking-[0.16em] text-ink uppercase hover:bg-paper"
             >
-              Apply by email
-            </a>
+              Apply to read
+            </Link>
             <p className="mt-3 text-sm text-muted">
               Questions?{" "}
               <a href={`mailto:${EMAIL}`} className="text-brass hover:text-paper">

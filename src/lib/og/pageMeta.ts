@@ -176,6 +176,11 @@ export const INDEX_META: Record<string, { title: string; description: string }> 
     description:
       "A novel by A. J. Calicura of an Italian immigrant family, the Spirit of Martinez, and a community in wartime. Read it before publication.",
   },
+  "/beta/apply": {
+    title: "Apply to read · Where Dust Meets Sky",
+    description:
+      "A short questionnaire and a confidentiality agreement for beta readers of Where Dust Meets Sky, a novel by A. J. Calicura.",
+  },
 };
 
 export function sitePageMeta(path: string, image = "/og.jpg") {
