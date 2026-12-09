@@ -30,7 +30,7 @@ export function BetaHeroLink() {
 }
 
 const facts = [
-  "A novel, about 108,000 words",
+  "A novel, about 106,000 words",
   "Advance copy before publication",
   "No deadline to apply",
 ];
@@ -58,12 +58,9 @@ export function BetaBand() {
         </Link>
 
         <div>
-          <p className="text-[0.7rem] tracking-[0.2em] text-brass-dim uppercase">
-            Beta readers wanted
-          </p>
           <h2
             id="beta-band-heading"
-            className="mt-3 font-display text-4xl leading-[0.95] font-semibold sm:text-5xl"
+            className="font-display text-4xl leading-[0.95] font-semibold sm:text-5xl"
           >
             {NOVEL}
           </h2>

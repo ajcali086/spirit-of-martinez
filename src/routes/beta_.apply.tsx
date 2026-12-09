@@ -205,7 +205,7 @@ function ApplyPage() {
               />
               <Choices
                 name="timeframe"
-                legend="About 108,000 words. How long would you need to read it and send notes?"
+                legend="About 106,000 words. How long would you need to read it and send notes?"
                 options={timeframes}
                 single
                 required
