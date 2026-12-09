@@ -1243,15 +1243,16 @@ export function chapterAnchorIds(chapter: Chapter): Set<string> {
   return ids;
 }
 
+/**
+ * “Chapter title.” Chapter N of *What a Family Kept*. The Spirit of Martinez.
+ * The work is italic; everything else is plain text around it.
+ */
 export function citeChapter(chapter: { number: number; title: string; slug: string }) {
-  const url = canonicalUrl(`/chapters/${chapter.slug}`);
   return {
-    credit: "The Spirit of Martinez",
-    title: chapter.title,
-    dated: `, Chapter ${chapter.number}`,
+    lead: `“${chapter.title}.” Chapter ${chapter.number} of `,
     work: "What a Family Kept",
-    url,
-    displayUrl: url.replace(/\//g, "/\u200b"),
+    tail: ". The Spirit of Martinez.",
+    url: canonicalUrl(`/chapters/${chapter.slug}`),
   };
 }
 
