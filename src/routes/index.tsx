@@ -63,7 +63,7 @@ function Home() {
                   to="/chapters"
                   className="inline-flex min-h-12 items-center gap-2 border border-brass px-5 text-sm tracking-[0.16em] text-brass uppercase transition-colors hover:bg-brass hover:text-ink"
                 >
-                  Read the book
+                  Read the history
                   <ArrowRight className="size-4" />
                 </Link>
                 <Link
@@ -228,7 +228,7 @@ function Home() {
             field marked with bedsheets.
           </p>
           <p>
-            This site is the book that came out of the footlocker: certificates,
+            This site is the history that came out of the footlocker: certificates,
             a cartoon woodpecker, nine wallets stamped for the Pacific, a jacket
             with one bomb too many, and a scrapbook Joyce numbered in pencil
             after he came home.
@@ -259,7 +259,7 @@ function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="kicker">The Book</p>
+              <p className="kicker">The History</p>
               <h2 className="mt-3 font-display text-3xl text-paper sm:text-4xl">
                 Fifteen chapters
               </h2>
@@ -268,7 +268,7 @@ function Home() {
               to="/chapters"
               className="inline-flex min-h-11 items-center text-[0.72rem] tracking-[0.16em] text-brass uppercase"
             >
-              Read the book
+              Read the history
             </Link>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">

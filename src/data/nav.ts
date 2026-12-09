@@ -1,5 +1,5 @@
 export const nav = [
-  { href: "/chapters", label: "The Book" },
+  { href: "/chapters", label: "The History" },
   { href: "/timeline", label: "Timeline" },
   { href: "/missions", label: "Missions" },
   { href: "/crew", label: "Crew" },

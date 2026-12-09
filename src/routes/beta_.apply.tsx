@@ -141,7 +141,7 @@ function ApplyPage() {
                 autoComplete="address-level2"
                 errors={errors}
               />
-              <Text name="heard" label="How did you hear about the book?" errors={errors} />
+              <Text name="heard" label="How did you hear about the novel?" errors={errors} />
             </Section>
 
             <Section n="2" title="You as a reader">
@@ -213,7 +213,7 @@ function ApplyPage() {
               />
               <Area
                 name="why"
-                label="What draws you to the book?"
+                label="What draws you to the novel?"
                 rows={5}
                 required
                 errors={errors}

@@ -55,7 +55,7 @@ function AircraftPage() {
           >
             44-6838 — Spirit of Martinez
           </a>
-          . The book tells the mornings she flew, and the ones she sat out, in{" "}
+          . The history tells the mornings she flew, and the ones she sat out, in{" "}
           <Link
             to="/chapters/$slug"
             params={{ slug: "borrowed-aircraft" }}
