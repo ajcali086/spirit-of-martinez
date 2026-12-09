@@ -107,7 +107,7 @@ function ArchiveObjectPage() {
           {inBook.length > 0 ? (
             <section className="mt-10 border-t border-paper-deep pt-8">
               <h2 className="font-sans text-[0.68rem] tracking-[0.22em] text-feather uppercase">
-                In the book
+                In the history
               </h2>
               <ul className="mt-3 space-y-3">
                 {inBook.map((ch) => (

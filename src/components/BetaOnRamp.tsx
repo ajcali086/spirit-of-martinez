@@ -72,9 +72,9 @@ export function BetaBand() {
           </p>
           <div className="mt-5 h-px w-32 bg-brass" />
           <p className="mt-5 max-w-lg font-display text-lg leading-snug sm:text-xl">
-            The family behind this archive, told as a novel: an Italian immigrant family, the Spirit
-            of Martinez, and a town in wartime. Read it before it’s published, and help shape the
-            final edition.
+            This site is the history. The novel tells it as a story: an Italian immigrant family,
+            the Spirit of Martinez, and a town in wartime. Read it before it’s published, and help
+            shape the final edition.
           </p>
           <ul className="mt-6 space-y-1.5 text-sm text-ink/80">
             {facts.map((f) => (

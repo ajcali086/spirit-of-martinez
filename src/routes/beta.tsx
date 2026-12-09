@@ -55,8 +55,8 @@ const rooms: { to: string; title: string; body: string }[] = [
   },
   {
     to: "/chapters",
-    title: "The book",
-    body: `${chapters.length} chapters, ${readings} with a reading, and a chronology on the timeline.`,
+    title: "The history",
+    body: `The novel’s historical companion, free to read: ${chapters.length} chapters, ${readings} with a reading, and a chronology on the timeline.`,
   },
 ];
 
@@ -86,7 +86,8 @@ function BetaPage() {
         </p>
         <p className="mt-5 leading-relaxed text-fog">
           Help shape the final edition of <em>{NOVEL}</em>, a historical novel of an Italian
-          immigrant family, the Spirit of Martinez, and a community in wartime.
+          immigrant family, the Spirit of Martinez, and a community in wartime. This site is its
+          historical companion: the records, photographs and chapters the novel grew from.
         </p>
 
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">

@@ -52,7 +52,7 @@ export const applicationSchema = z.object({
   format: z.enum(formats, { message: "Please choose a format." }),
   focuses: z.array(z.enum(focuses)).min(1, "Choose at least one kind of feedback."),
   timeframe: z.enum(timeframes, { message: "Please choose a timeframe." }),
-  why: text(3000).min(10, "Tell us a little about what draws you to the book."),
+  why: text(3000).min(10, "Tell us a little about what draws you to the novel."),
   anything: text(3000),
   signature: text(120).min(2, "Type your full legal name to sign."),
   agree: z.literal(true, { message: "You must agree to the confidentiality agreement." }),

@@ -61,7 +61,7 @@ function SourcesPage() {
       <PageHero
         kicker="A note on sources"
         title="Who supplied a piece of evidence, and how close to it they stood"
-        dek="Four kinds of material sit behind every page of this book. They do not agree with one another, and where they disagree the disagreement is stated rather than settled."
+        dek="Four kinds of material sit behind every page of this history. They do not agree with one another, and where they disagree the disagreement is stated rather than settled."
         image="/images/archive/gazette.jpg"
         imageAlt="First Lieutenant Frank Calicura in khaki uniform seated beside bound volumes of the Contra Costa Gazette"
       />

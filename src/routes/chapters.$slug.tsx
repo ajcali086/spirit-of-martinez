@@ -374,7 +374,7 @@ function ChapterPage() {
             {chapter.audio ? (
               <p className="mb-10 font-sans text-sm leading-relaxed text-ink-soft/80">
                 A synthetic reading of this chapter is in the bar at the top. It will keep playing
-                while you move through the book. The text below is the transcript.
+                while you move through the history. The text below is the transcript.
                 {chapterCues[slug] || hasChapterMoments(slug)
                   ? " The voice’s place on the page is marked as it reads."
                   : ""}
