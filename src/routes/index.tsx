@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { PhotoPlate } from "@/components/PhotoPlate";
 import { GraphicAccent } from "@/components/GraphicAccent";
 import { HomeMusic } from "@/components/HomeMusic";
+import { BetaBand, BetaHeroLink } from "@/components/BetaOnRamp";
 import { counts } from "@/data/archive";
 import { chapters } from "@/data/chapters";
 import { crew } from "@/data/crew";
@@ -73,6 +74,7 @@ function Home() {
                   Start at the first morning
                 </Link>
               </div>
+              <BetaHeroLink />
               <HomeMusic />
             </div>
             <div className="hidden text-right lg:block">
@@ -240,6 +242,8 @@ function Home() {
           <ArrowRight className="size-3.5" />
         </Link>
       </section>
+
+      <BetaBand />
 
       <section className="border-y border-rule bg-ink-soft py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
