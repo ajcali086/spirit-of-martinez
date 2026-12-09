@@ -67,7 +67,7 @@ function CrewPage() {
               {m.hometown}
             </p>
             <p className="mt-2 font-sans text-[0.68rem] tracking-[0.14em] text-brass-dim uppercase">
-              Serial {m.serial} · {m.dbCount} in the compilation
+              Serial {m.serial} · {m.dbCount} missions in the group’s records
               {m.divergence ? ` · ${m.divergence}` : ""}
             </p>
             {m.photo ? <PhotoPlate id={m.photo} className="mt-6 mb-0" /> : null}
@@ -117,7 +117,7 @@ function NineCounts() {
                 Count
               </th>
               <th scope="col" className="py-2 font-normal">
-                Divergence
+                Why it differs
               </th>
             </tr>
           </thead>

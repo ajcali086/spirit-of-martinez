@@ -73,7 +73,7 @@ function ArchiveObjectPage() {
               to="/archive"
               className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-feather uppercase hover:text-ink"
             >
-              The footlocker
+              ← The whole archive
             </Link>
             <p className="mt-6 font-sans text-[0.68rem] tracking-[0.22em] text-feather uppercase">
               {kind} · {String(index + 1).padStart(2, "0")} of {total}
@@ -151,7 +151,7 @@ function ArchiveObjectPage() {
                       to="/crew"
                       className="inline-flex min-h-11 items-baseline gap-2 font-display text-xl text-ink hover:text-brass-dim"
                     >
-                      Nine strangers
+                      The whole crew
                     </Link>
                   </li>
                 ) : null}

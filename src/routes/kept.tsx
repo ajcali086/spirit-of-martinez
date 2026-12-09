@@ -34,7 +34,7 @@ function KeptPage() {
   return (
     <SiteShell>
       <PageHero
-        kicker="The record"
+        kicker="The word ‘kept’"
         title="What It Kept"
         dek="Every sentence in the chapters that uses the word."
         image="/images/archive/namespread"

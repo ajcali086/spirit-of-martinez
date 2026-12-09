@@ -8,7 +8,7 @@ export function crewRecordLinks(member: CrewMember): RecordLink[] {
   return [
     {
       href: bgdbPersonUrl(member.person),
-      label: "95th BG database",
+      label: "95th Bomb Group database",
       note: "Modern compilation of the group’s crew record. Not a paper issued at Horham.",
     },
     ...(member.records ?? []),

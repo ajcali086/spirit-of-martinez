@@ -44,7 +44,7 @@ function CrewMemberPage() {
               to="/crew"
               className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-brass uppercase hover:text-paper"
             >
-              Nine strangers
+              ← All nine crew
             </Link>
             <p className="mt-6 text-[0.68rem] tracking-[0.2em] text-brass uppercase">
               {String(index + 1).padStart(2, "0")} of {total} · {member.role}
@@ -56,7 +56,7 @@ function CrewMemberPage() {
               {member.hometown}
             </p>
             <p className="mt-3 font-sans text-[0.68rem] tracking-[0.14em] text-brass uppercase">
-              Serial {member.serial} · {member.dbCount} in the compilation
+              Serial {member.serial} · {member.dbCount} missions in the group’s records
               {member.divergence ? ` · ${member.divergence}` : ""}
             </p>
           </div>

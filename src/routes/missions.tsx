@@ -112,7 +112,7 @@ function MissionsPage() {
               ["charts", "Captains’ charts"],
               ["all", "All 31"],
               ["combat", "Combat"],
-              ["humanitarian", "Chowhound"],
+              ["humanitarian", "Food drops"],
               ["map", "Map"],
             ] as const
           ).map(([id, label]) => (
@@ -247,7 +247,7 @@ function MissionsPage() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-brass uppercase hover:text-paper"
                     >
-                      95th BG database
+                      95th Bomb Group database
                     </a>
                     {m.eighth && m.eighthSlug ? (
                       <a
@@ -256,7 +256,7 @@ function MissionsPage() {
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-brass uppercase hover:text-paper"
                       >
-                        8th AF {m.eighth}
+                        8th Air Force mission {m.eighth}
                       </a>
                     ) : null}
                   </div>

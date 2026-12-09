@@ -46,7 +46,7 @@ export function SiteFooter() {
             data-admin
             className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-fog/70 uppercase hover:text-brass"
           >
-            Museum sign-in
+            Curator sign-in
           </a>
         </div>
       </div>

@@ -62,6 +62,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 to={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "min-h-11 px-3 py-2 text-[0.78rem] tracking-[0.14em] uppercase transition-colors",
                   active ? "text-brass" : "text-fog hover:text-paper",
@@ -81,17 +82,24 @@ export function SiteHeader() {
           aria-label="Primary"
         >
           <ul className="flex flex-col">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  to={item.href}
-                  className="flex min-h-12 items-center border-b border-rule/60 text-sm tracking-[0.16em] text-paper uppercase"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-12 items-center border-b border-rule/60 text-sm tracking-[0.16em] uppercase",
+                      active ? "text-brass" : "text-paper",
+                    )}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       ) : null}
