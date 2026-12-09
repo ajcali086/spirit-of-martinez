@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { SiteSearch } from "@/components/SiteSearch";
 import { SpiritMark } from "@/components/SpiritMark";
-import { nav } from "@/data/nav";
+import { isActive, nav, record } from "@/data/nav";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -57,7 +57,7 @@ export function SiteHeader() {
       <nav className="hidden border-t border-rule/60 lg:block" aria-label="Primary">
         <div className="mx-auto flex max-w-6xl items-center justify-center gap-0.5 px-4 sm:px-6">
           {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active = isActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
@@ -66,6 +66,24 @@ export function SiteHeader() {
                 className={cn(
                   "min-h-11 px-3 py-2 text-[0.78rem] tracking-[0.14em] uppercase transition-colors",
                   active ? "text-brass" : "text-fog hover:text-paper",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <span className="mx-3 h-4 w-px bg-rule" aria-hidden="true" />
+          <span className="sr-only">{record.label}:</span>
+          {record.items.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "min-h-11 px-2 py-2 text-[0.68rem] tracking-[0.12em] uppercase transition-colors",
+                  active ? "text-brass" : "text-muted hover:text-paper",
                 )}
               >
                 {item.label}
@@ -83,7 +101,7 @@ export function SiteHeader() {
         >
           <ul className="flex flex-col">
             {nav.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
                   <Link
@@ -92,6 +110,27 @@ export function SiteHeader() {
                     className={cn(
                       "flex min-h-12 items-center border-b border-rule/60 text-sm tracking-[0.16em] uppercase",
                       active ? "text-brass" : "text-paper",
+                    )}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="pt-5 pb-1 text-[0.65rem] tracking-[0.22em] text-brass uppercase">
+              {record.label}
+            </li>
+            {record.items.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-11 items-center text-[0.8rem] tracking-[0.14em] uppercase",
+                      active ? "text-brass" : "text-fog",
                     )}
                     onClick={() => setOpen(false)}
                   >

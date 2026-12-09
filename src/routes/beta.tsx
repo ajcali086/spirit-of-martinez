@@ -122,9 +122,7 @@ function BetaPage() {
       <section className="border-y border-rule bg-ink-soft">
         <div className="mx-auto grid max-w-3xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 sm:py-16">
           <div>
-            <h2 className="text-[0.7rem] tracking-[0.16em] text-brass uppercase">
-              What beta readers do
-            </h2>
+            <h2 className="kicker">What beta readers do</h2>
             <ul className="mt-4 space-y-3">
               {duties.map((d) => (
                 <li key={d} className="border-l-2 border-brass pl-4 leading-relaxed text-fog">
@@ -134,9 +132,7 @@ function BetaPage() {
             </ul>
           </div>
           <div>
-            <h2 className="text-[0.7rem] tracking-[0.16em] text-brass uppercase">
-              Applications open
-            </h2>
+            <h2 className="kicker">Applications open</h2>
             <p className="mt-4 leading-relaxed text-fog">
               A short questionnaire and a confidentiality agreement, signed online. Copies go out as
               the edition comes together.
@@ -158,9 +154,7 @@ function BetaPage() {
       </section>
 
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="text-[0.7rem] tracking-[0.16em] text-brass uppercase">
-          Explore the archive
-        </h2>
+        <h2 className="kicker">Explore the archive</h2>
         <ul className="mt-4 divide-y divide-rule border-y border-rule">
           {rooms.map((r) => (
             <li key={r.to}>
@@ -174,9 +168,7 @@ function BetaPage() {
           ))}
         </ul>
 
-        <h2 className="mt-14 text-[0.7rem] tracking-[0.16em] text-brass uppercase">
-          Seven records. Seven different counts.
-        </h2>
+        <h2 className="mt-14 kicker">Seven records. Seven different counts.</h2>
         <dl className="mt-4 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-4">
           {counts.map((c, i) => (
             <div
@@ -196,9 +188,7 @@ function BetaPage() {
           </Link>
         </p>
 
-        <h2 className="mt-14 text-[0.7rem] tracking-[0.16em] text-brass uppercase">
-          How the record is built
-        </h2>
+        <h2 className="mt-14 kicker">How the record is built</h2>
         <ul className="mt-4 space-y-2">
           {method.map((m) => (
             <li key={m} className="leading-relaxed text-fog">

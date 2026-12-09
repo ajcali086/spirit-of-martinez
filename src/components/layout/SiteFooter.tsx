@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { GraphicAccent } from "@/components/GraphicAccent";
-import { nav } from "@/data/nav";
+import { nav, record } from "@/data/nav";
 
 export function SiteFooter() {
   return (
@@ -18,21 +18,30 @@ export function SiteFooter() {
             className="h-12 w-auto max-w-[14rem] sm:h-14"
           />
           <p className="mt-3 text-sm leading-relaxed text-fog">
-            Assembled from a family’s collection, the 95th Bomb Group’s crew
-            record, and the contemporary press. Where they disagree, the
-            disagreement is stated. A descendant’s account of what a family kept.
+            Assembled from a family’s collection, the 95th Bomb Group’s crew record, and the
+            contemporary press. Where they disagree, the disagreement is stated. A descendant’s
+            account of what a family kept.
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.72rem] tracking-[0.16em] text-fog uppercase">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              className="min-h-11 py-3 hover:text-brass"
-            >
-              {item.label}
+        <div className="flex flex-col gap-1 md:items-end">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.72rem] tracking-[0.16em] text-fog uppercase">
+            {nav.map((item) => (
+              <Link key={item.href} to={item.href} className="min-h-11 py-3 hover:text-brass">
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.68rem] tracking-[0.16em] text-muted uppercase">
+            <span className="text-brass">{record.label}</span>
+            {record.items.map((item) => (
+              <Link key={item.href} to={item.href} className="min-h-11 py-3 hover:text-brass">
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/contact" className="min-h-11 py-3 text-fog hover:text-brass">
+              Contact
             </Link>
-          ))}
+          </div>
         </div>
       </div>
       <div className="border-t border-rule/70">

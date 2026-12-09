@@ -11,6 +11,7 @@ import {
   sourceBlockId,
   sourceClasses,
 } from "@/data/sources";
+import { record } from "@/data/nav";
 import type { Block } from "@/data/types";
 import { coverPageMeta } from "@/lib/og/cover";
 
@@ -163,6 +164,26 @@ function SourcesPage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section aria-labelledby="record-heading" className="mx-auto max-w-3xl px-4 pb-14 sm:px-6">
+        <h2 id="record-heading" className="kicker">
+          More of the record
+        </h2>
+        <ul className="mt-6 divide-y divide-rule border-y border-rule">
+          {record.items
+            .filter((i) => i.href !== "/sources")
+            .map((i) => (
+              <li key={i.href}>
+                <Link to={i.href} className="group block py-5">
+                  <span className="font-display text-2xl text-paper group-hover:text-brass">
+                    {i.label}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{i.line}</span>
+                </Link>
+              </li>
+            ))}
+        </ul>
       </section>
 
       <section className="border-t border-rule bg-paper text-ink">
