@@ -183,6 +183,11 @@ export const INDEX_META: Record<string, { title: string; description: string }> 
     description:
       "Every sentence in the chapters that uses the word kept, in the order the history tells it.",
   },
+  "/contact": {
+    title: "Write to us · The Spirit of Martinez",
+    description:
+      "A correction, a photograph from the 95th Bomb Group, a question about reusing a plate: write to the curator.",
+  },
   "/beta": {
     title: "Beta readers wanted · Where Dust Meets Sky",
     description:

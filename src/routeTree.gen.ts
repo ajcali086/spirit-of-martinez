@@ -16,6 +16,7 @@ import { Route as AircraftRouteImport } from './routes/aircraft'
 import { Route as BetaRouteImport } from './routes/beta'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BothStandRouteImport } from './routes/both-stand'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as KeptRouteImport } from './routes/kept'
 import { Route as MissionsRouteImport } from './routes/missions'
 import { Route as SourcesRouteImport } from './routes/sources'
@@ -61,6 +62,11 @@ const BookRoute = BookRouteImport.update({
 const BothStandRoute = BothStandRouteImport.update({
   id: '/both-stand',
   path: '/both-stand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KeptRoute = KeptRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/beta': typeof BetaRoute
   '/book': typeof BookRoute
   '/both-stand': typeof BothStandRoute
+  '/contact': typeof ContactRoute
   '/kept': typeof KeptRoute
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/beta': typeof BetaRoute
   '/book': typeof BookRoute
   '/both-stand': typeof BothStandRoute
+  '/contact': typeof ContactRoute
   '/kept': typeof KeptRoute
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/beta': typeof BetaRoute
   '/book': typeof BookRoute
   '/both-stand': typeof BothStandRoute
+  '/contact': typeof ContactRoute
   '/kept': typeof KeptRoute
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/beta'
     | '/book'
     | '/both-stand'
+    | '/contact'
     | '/kept'
     | '/missions'
     | '/sources'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/beta'
     | '/book'
     | '/both-stand'
+    | '/contact'
     | '/kept'
     | '/missions'
     | '/sources'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/beta'
     | '/book'
     | '/both-stand'
+    | '/contact'
     | '/kept'
     | '/missions'
     | '/sources'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   BetaRoute: typeof BetaRoute
   BookRoute: typeof BookRoute
   BothStandRoute: typeof BothStandRoute
+  ContactRoute: typeof ContactRoute
   KeptRoute: typeof KeptRoute
   MissionsRoute: typeof MissionsRoute
   SourcesRoute: typeof SourcesRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/both-stand'
       fullPath: '/both-stand'
       preLoaderRoute: typeof BothStandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kept': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   BetaRoute: BetaRoute,
   BookRoute: BookRoute,
   BothStandRoute: BothStandRoute,
+  ContactRoute: ContactRoute,
   KeptRoute: KeptRoute,
   MissionsRoute: MissionsRoute,
   SourcesRoute: SourcesRoute,
