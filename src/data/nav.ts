@@ -26,11 +26,6 @@ export const record = {
       label: "Disagreements",
       line: "Where the records disagree, and are left in disagreement.",
     },
-    {
-      href: "/kept",
-      label: "The Word ‘Kept’",
-      line: "Every sentence in the chapters that uses the word.",
-    },
   ],
 } as const;
 
