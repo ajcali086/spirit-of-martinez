@@ -178,11 +178,6 @@ export const INDEX_META: Record<string, { title: string; description: string }> 
     description:
       "Every place the history leaves two records in disagreement, and why neither is settled.",
   },
-  "/kept": {
-    title: "What It Kept: the word ‘kept’ · The Spirit of Martinez",
-    description:
-      "Every sentence in the chapters that uses the word kept, in the order the history tells it.",
-  },
   "/contact": {
     title: "Write to us · The Spirit of Martinez",
     description:
