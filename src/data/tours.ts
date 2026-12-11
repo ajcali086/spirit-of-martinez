@@ -25,10 +25,10 @@ export const readingGuide: TourStep[] = [
   },
   {
     id: "start-anywhere",
-    target: ['[data-tour="play-from-here"]'],
+    target: ['[data-tour="section-seek"]'],
     label: "Start anywhere",
-    title: "Play from any paragraph",
-    body: "Tap Play from here under a paragraph, or double-tap the paragraph itself, and the reading starts at that spot.",
+    title: "Start from any section",
+    body: "Tap any section title, such as this one, and the reading starts there. You can also double-tap any paragraph.",
   },
   {
     id: "text-size",

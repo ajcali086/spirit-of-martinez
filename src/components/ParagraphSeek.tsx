@@ -88,19 +88,6 @@ export function useParagraphDoubleTap(
   }, [enabled, ref]);
 }
 
-export function PlayFromHere({ onPlay }: { onPlay: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onPlay}
-      data-tour="play-from-here"
-      className="inline-flex min-h-11 items-center font-sans text-[0.68rem] tracking-[0.16em] text-feather uppercase hover:text-ink"
-    >
-      Play from here
-    </button>
-  );
-}
-
 export function SeekHint({ armed }: { armed: boolean }) {
   const [open, setOpen] = useState(false);
 

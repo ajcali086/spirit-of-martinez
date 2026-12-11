@@ -15,7 +15,7 @@ import { ContinueTracker } from "@/components/ContinueTracker";
 import { ReadingGuide } from "@/components/ReadingGuide";
 import { SiteImage } from "@/components/SiteImage";
 import { useReadingFollow } from "@/components/ReadingFollow";
-import { PlayFromHere, SeekHint, useParagraphDoubleTap } from "@/components/ParagraphSeek";
+import { SeekHint, useParagraphDoubleTap } from "@/components/ParagraphSeek";
 import {
   adjacentChapters,
   chapterBySlug,
@@ -469,8 +469,6 @@ function ChapterPage() {
                       block.type === "p" && block.id ? plateDoors.get(block.id) : undefined,
                       shownPlates,
                       chapter,
-                      cueId ? (seekByCue.get(cueId) ?? null) : null,
-                      seekCue,
                     );
                     if (firstPara && block.type === "p") firstPara = false;
                     return <div key={`${section.id}-${i}`}>{node}</div>;
@@ -535,6 +533,7 @@ function seekButton(
     <button
       type="button"
       className="seek"
+      data-tour="section-seek"
       data-seek={String(seek.start)}
       aria-label={`Play reading from ${section.id}, ${section.title}`}
       onClick={() =>
@@ -564,8 +563,6 @@ function renderBlock(
   plates?: PhotoId[],
   shownPlates?: Set<PhotoId>,
   chapter?: Chapter,
-  seekStart?: number | null,
-  onSeek?: (cueId: string) => void,
 ) {
   if (block.type === "quote") {
     return (
@@ -622,8 +619,7 @@ function renderBlock(
       {block.text}
     </p>
   );
-  const canSeek = seekStart != null && Boolean(chapter?.audio) && Boolean(cueId);
-  if (!missionNo && !plates?.length && !canSeek) return paragraph;
+  if (!missionNo && !plates?.length) return paragraph;
   return (
     <div className="group relative">
       {missionNo ? (
@@ -634,11 +630,8 @@ function renderBlock(
         </p>
       ) : null}
       {paragraph}
-      {canSeek || (chapter && plates?.length && block.id) ? (
+      {chapter && plates?.length && block.id ? (
         <div className="flex flex-wrap items-center gap-x-4">
-          {canSeek && cueId && onSeek ? (
-            <PlayFromHere onPlay={() => onSeek(cueId)} />
-          ) : null}
           {chapter && plates?.length && block.id ? (
             <SharePassage
               photoId={plates[0]}
