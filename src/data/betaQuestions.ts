@@ -62,6 +62,8 @@ export const applicationSchema = z.object({
   ndaVersion: text(40),
   /** Hidden field; people leave it empty, bots tend to fill it. */
   website: text(200),
+  /** Cloudflare Turnstile's one-use token, when the human check is switched on. */
+  turnstile: z.string().max(4096).optional(),
 });
 
 export type Application = z.infer<typeof applicationSchema>;

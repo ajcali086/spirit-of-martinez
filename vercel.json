@@ -18,7 +18,7 @@
     },
     {
       "source": "/((?!admin(?:/|$)).*)",
-      "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob: https://e5krwqut3ljb7kbi.public.blob.vercel-storage.com; connect-src 'self' https://e5krwqut3ljb7kbi.public.blob.vercel-storage.com; manifest-src 'self'; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" }]
+      "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob: https://e5krwqut3ljb7kbi.public.blob.vercel-storage.com; connect-src 'self' https://e5krwqut3ljb7kbi.public.blob.vercel-storage.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" }]
     },
     {
       "source": "/audio/(.*)",

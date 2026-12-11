@@ -3,6 +3,7 @@ import { getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { NDA_VERSION, NOVEL, ndaPlainText, ndaTitle } from "@/data/betaNda";
 import { type Application, applicationSchema } from "@/data/betaQuestions";
 import { createLimiter, waitPhrase } from "@/lib/rateLimit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export const BETA_INBOX = "beta@spiritofmartinez.com";
 
@@ -41,6 +42,23 @@ export const submitBetaApplication = createServerFn({ method: "POST" })
       honeypotHits += 1;
       console.warn(`beta apply: honeypot tripped (${honeypotHits} on this instance)`);
       return { ok: true, copySent: false };
+    }
+
+    // The human check is on once TURNSTILE_SECRET_KEY is set (with the site key on the page).
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+    if (turnstileSecret) {
+      const human = await verifyTurnstile({
+        secret: turnstileSecret,
+        token: data.turnstile ?? "",
+        ip,
+      });
+      if (!human) {
+        console.warn("beta apply: human check failed");
+        return {
+          ok: false,
+          error: "We couldn’t confirm you’re human. Reload the page and try again.",
+        };
+      }
     }
 
     const key = process.env.RESEND_API_KEY;

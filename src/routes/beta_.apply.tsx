@@ -13,6 +13,7 @@ import {
   timeframes,
   yearly,
 } from "@/data/betaQuestions";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { photos } from "@/data/photos";
 import { coverPageMeta } from "@/lib/og/cover";
 import { BETA_INBOX, submitBetaApplication } from "@/lib/betaApply";
@@ -59,11 +60,17 @@ function read(form: HTMLFormElement) {
   };
 }
 
+/** The public Turnstile site key; the human check is off until it (and the server secret) are set. */
+const SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) || "";
+
 function ApplyPage() {
   const send = useServerFn(submitBetaApplication);
   const [state, setState] = useState<State>({ at: "form" });
   const [errors, setErrors] = useState<Errors>({});
   const [betaBefore, setBetaBefore] = useState("");
+  const [token, setToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
+  const [checkDown, setCheckDown] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -81,10 +88,19 @@ function ApplyPage() {
       first?.querySelector<HTMLElement>("input, textarea")?.focus({ preventScroll: true });
       return;
     }
+    if (SITE_KEY && !token) {
+      setState({
+        at: "failed",
+        error: checkDown
+          ? "The security check didn’t load. Reload the page."
+          : "One moment, we’re still checking that you’re human. Press “Sign and send” again.",
+      });
+      return;
+    }
     setErrors({});
     setState({ at: "sending" });
     try {
-      const res = await send({ data: parsed.data });
+      const res = await send({ data: { ...parsed.data, turnstile: token || undefined } });
       if (res.ok) {
         setState({ at: "sent", copySent: res.copySent, email: parsed.data.email });
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -92,6 +108,7 @@ function ApplyPage() {
     } catch {
       setState({ at: "failed", error: "The form couldn’t send your application." });
     }
+    setResetKey((n) => n + 1); // a token works once
   }
 
   return (
@@ -287,6 +304,15 @@ function ApplyPage() {
                 Some answers need a look. They’re marked above.
               </p>
             )}
+
+            {SITE_KEY ? (
+              <TurnstileWidget
+                siteKey={SITE_KEY}
+                onToken={setToken}
+                onUnavailable={() => setCheckDown(true)}
+                resetKey={resetKey}
+              />
+            ) : null}
 
             <button
               type="submit"
