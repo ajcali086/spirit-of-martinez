@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { configureZod } from "@/lib/zodConfig";
+
+configureZod();
 
 /** The beta reader questionnaire: choices, and the schema the server checks. */
 

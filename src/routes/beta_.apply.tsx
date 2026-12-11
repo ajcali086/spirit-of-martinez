@@ -275,7 +275,7 @@ function ApplyPage() {
 
             {state.at === "failed" && (
               <p role="alert" className="border-l-2 border-red-400 pl-4 leading-relaxed text-paper">
-                {state.error} Please try again in a minute, or email{" "}
+                {state.error} If it keeps happening, email{" "}
                 <a href={`mailto:${BETA_INBOX}`} className="text-brass hover:text-paper">
                   {BETA_INBOX}
                 </a>
