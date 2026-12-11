@@ -50,6 +50,7 @@ export function ContinueCard() {
     <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6">
       <article
         aria-label="Continue reading"
+        data-tour="continue"
         className="relative flex gap-4 border border-rule bg-ink-soft p-3 sm:p-4"
       >
         <SiteImage

@@ -50,7 +50,7 @@ export function PageHero({
         )}
       >
         <p className="kicker stagger-in">{kicker}</p>
-        <h1 className="stagger-in mt-3 font-display text-3xl leading-[1.05] font-semibold text-paper sm:text-5xl md:text-6xl">
+        <h1 data-tour="page-title" className="stagger-in mt-3 font-display text-3xl leading-[1.05] font-semibold text-paper sm:text-5xl md:text-6xl">
           {title}
         </h1>
         {dek ? (

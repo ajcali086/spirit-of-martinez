@@ -88,7 +88,7 @@ function MissionsPage() {
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/50 to-ink/15" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-5xl px-4 pb-6 pt-16 sm:px-6 sm:pb-10">
           <p className="kicker">The board</p>
-          <h1 className="mt-2 font-display text-3xl leading-[1.05] font-semibold text-paper sm:mt-3 sm:text-5xl md:text-6xl">
+          <h1 data-tour="page-title" className="mt-2 font-display text-3xl leading-[1.05] font-semibold text-paper sm:mt-3 sm:text-5xl md:text-6xl">
             Thirty-one sorties
           </h1>
           <p className="mt-3 max-w-2xl font-display text-base leading-relaxed text-fog sm:mt-4 sm:text-xl">
@@ -106,7 +106,7 @@ function MissionsPage() {
             className="mb-10 h-24 w-auto max-w-full sm:h-32"
           />
         ) : null}
-        <div className="flex flex-wrap gap-2">
+        <div data-tour="mission-filters" className="flex flex-wrap gap-2">
           {(
             [
               ["charts", "Captains’ charts"],
@@ -168,7 +168,7 @@ function MissionsPage() {
         {filter === "map" ? (
           <MissionMap />
         ) : (
-        <ol className="mt-8 divide-y divide-rule border-y border-rule">
+        <ol data-tour="mission-list" className="mt-8 divide-y divide-rule border-y border-rule">
           {list.map((m) => {
             const chapter = missionChapter(m);
             const people = missionPeople(m);

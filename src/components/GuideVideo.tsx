@@ -7,7 +7,7 @@ const POSTER = "/video/reading-guide.jpg";
  */
 export function GuideVideo({ heading = "Reading with the site", className = "" }) {
   return (
-    <figure className={className}>
+    <figure data-tour="guide-video" className={className}>
       <figcaption className="kicker mb-3">{heading}</figcaption>
       <video
         controls

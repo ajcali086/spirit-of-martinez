@@ -17,8 +17,13 @@ export function SiteHeader() {
 
   useEffect(() => {
     const close = () => setOpen(false);
+    const show = () => setOpen(true);
     window.addEventListener("som-close-chrome", close);
-    return () => window.removeEventListener("som-close-chrome", close);
+    window.addEventListener("som-open-menu", show);
+    return () => {
+      window.removeEventListener("som-close-chrome", close);
+      window.removeEventListener("som-open-menu", show);
+    };
   }, []);
 
   return (
@@ -63,7 +68,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 to={item.href}
-                data-tour={item.href === "/chapters" ? "history-link" : undefined}
+                data-tour={`nav-${item.href.slice(1)}`}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "min-h-11 px-3 py-2 text-[0.78rem] tracking-[0.14em] uppercase transition-colors",
@@ -82,6 +87,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 to={item.href}
+                data-tour={`nav-${item.href.slice(1)}`}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "min-h-11 px-2 py-2 text-[0.68rem] tracking-[0.12em] uppercase transition-colors",
@@ -108,6 +114,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     to={item.href}
+                    data-tour={`nav-${item.href.slice(1)}`}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex min-h-12 items-center border-b border-rule/60 text-sm tracking-[0.16em] uppercase",
@@ -129,6 +136,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     to={item.href}
+                    data-tour={`nav-${item.href.slice(1)}`}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex min-h-11 items-center text-[0.8rem] tracking-[0.14em] uppercase",

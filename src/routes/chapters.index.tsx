@@ -39,7 +39,7 @@ function ChaptersIndex() {
         className="mx-auto max-w-3xl px-4 pt-8 sm:px-6"
         heading="Reading the novel? A short guide"
       />
-      <ol className="mx-auto max-w-3xl px-4 pt-6 pb-12 sm:px-6 sm:pb-16">
+      <ol data-tour="chapter-list" className="mx-auto max-w-3xl px-4 pt-6 pb-12 sm:px-6 sm:pb-16">
         {chapters.map((ch) => (
           <li key={ch.slug} className="border-b border-rule">
             <Link

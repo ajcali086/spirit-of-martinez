@@ -287,6 +287,7 @@ export function SiteSearch({
       <button
         type="button"
         className="flex size-11 items-center justify-center text-paper lg:hidden"
+        data-tour="search"
         aria-label="Search the archive"
         aria-expanded={phoneOpen}
         aria-controls={phoneOpen ? "site-search-dialog" : undefined}
@@ -303,6 +304,7 @@ export function SiteSearch({
       <div className="hidden lg:block">
         <input
           ref={desktopRef}
+          data-tour="search"
           type="text"
           value={raw}
           placeholder="Search the archive"

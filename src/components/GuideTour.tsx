@@ -5,8 +5,10 @@ import { nextVisible, padRect, placeCard, stepLabel, type Rect } from "@/lib/tou
 
 export type TourStep = {
   id: string;
-  /** Selectors tried in order; the first that is on the page and visible is lit. */
+  /** Selectors tried in order; the first that is on the page and visible is lit. Empty: a centred card. */
   target: string[];
+  /** The control lives in the header menu, which is opened for this step on small screens. */
+  menu?: boolean;
   label: string;
   title: string;
   body: string;
@@ -40,9 +42,12 @@ export function GuideTour({
   steps,
   open,
   onClose,
+  name = "Reading guide",
 }: {
   steps: TourStep[];
   open: boolean;
+  /** Shown in each card's heading line. */
+  name?: string;
   onClose: (finished: boolean) => void;
 }) {
   const [index, setIndex] = useState(0);
@@ -60,7 +65,16 @@ export function GuideTour({
     setRect(el && el.isConnected ? rectOf(el) : null);
   }, []);
 
-  const resolveShown = useCallback(() => steps.map((s) => findTarget(s.target) != null), [steps]);
+  const resolveShown = useCallback(
+    () =>
+      steps.map(
+        (s) =>
+          s.target.length === 0 ||
+          findTarget(s.target) != null ||
+          (s.menu === true && findTarget(['[data-tour="menu"]']) != null),
+      ),
+    [steps],
+  );
 
   // On open, find the first step whose control is on this page.
   useEffect(() => {
@@ -78,9 +92,20 @@ export function GuideTour({
   // Light the current step's control: scroll it into view, then keep its rect fresh.
   useEffect(() => {
     if (!open || shown.length === 0) return;
-    const el = findTarget(steps[index]?.target ?? []);
+    const step = steps[index];
+    const el = findTarget(step?.target ?? []);
     targetRef.current = el;
-    if (el) {
+    let late = 0;
+    if (step?.menu) {
+      window.dispatchEvent(new Event("som-open-menu"));
+      late = window.setTimeout(() => {
+        targetRef.current = findTarget(step.target);
+        measure();
+      }, 120);
+    } else {
+      window.dispatchEvent(new Event("som-close-chrome"));
+    }
+    if (el && !el.closest("[data-site-header]")) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const r = el.getBoundingClientRect();
       const comfortable = r.top > 120 && r.bottom < window.innerHeight - 160;
@@ -101,6 +126,7 @@ export function GuideTour({
     window.addEventListener("resize", tick);
     const poll = window.setInterval(tick, 400);
     return () => {
+      window.clearTimeout(late);
       cancelAnimationFrame(frame);
       window.clearInterval(poll);
       window.removeEventListener("scroll", tick, { capture: true });
@@ -147,6 +173,14 @@ export function GuideTour({
     if (open) nextRef.current?.focus({ preventScroll: true });
   }, [open, index]);
 
+  // A closed guide leaves the header menu as it found it.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      window.dispatchEvent(new Event("som-close-chrome"));
+    };
+  }, [open]);
+
   if (!open || typeof document === "undefined" || shown.length === 0) return null;
   const step = steps[index];
   if (!step) return null;
@@ -178,7 +212,7 @@ export function GuideTour({
       <div
         ref={cardRef}
         role="dialog"
-        aria-label={`Reading guide: ${step.title}`}
+        aria-label={`${name}: ${step.title}`}
         className="som-tour-card"
         style={{ left: place.left, top: place.top, width: maxWidth }}
       >
@@ -205,7 +239,9 @@ export function GuideTour({
           </svg>
         ) : null}
         <div className="flex items-baseline justify-between gap-3">
-          <p className="som-tour-kicker">Reading guide · {step.label}</p>
+          <p className="som-tour-kicker">
+            {name} · {step.label}
+          </p>
           <p className="som-tour-count">{stepLabel(shown, index)}</p>
         </div>
         <h2 className="som-tour-title">{step.title}</h2>

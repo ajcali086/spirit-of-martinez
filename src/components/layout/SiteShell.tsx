@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { BackToTop, ReadingProgress, SkipLink } from "./ReadingChrome";
+import { GuideDock } from "@/components/GuideDock";
 import { useBookAudio } from "./BookAudio";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -20,6 +21,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </div>
       <SiteFooter />
       <BackToTop />
+      <GuideDock />
     </div>
   );
 }

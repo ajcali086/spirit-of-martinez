@@ -58,6 +58,7 @@ function CrewPage() {
               <Link
                 to="/crew/$id"
                 params={{ id: m.id }}
+                data-tour="crew-member"
                 className="hover:text-brass"
               >
                 {m.name}
@@ -85,6 +86,7 @@ function NineCounts() {
   return (
     <section
       id="nine-counts"
+      data-tour="nine-counts"
       className="mb-16 scroll-mt-28 border border-rule px-5 py-8 sm:px-8"
     >
       <p className="font-sans text-[0.68rem] tracking-[0.22em] text-brass uppercase">

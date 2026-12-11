@@ -33,7 +33,7 @@ function TimelinePage() {
         {timelineEras.map((era) => {
           const events = timeline.filter((e) => e.era === era.id);
           return (
-            <section key={era.id} id={era.id} className="mb-14 scroll-mt-24">
+            <section key={era.id} id={era.id} data-tour="timeline-era" className="mb-14 scroll-mt-24">
               <h2 className="kicker mb-6">{era.label}</h2>
               <ol className="relative border-l border-rule pl-6 sm:pl-8">
                 {events.map((ev) => (
@@ -64,6 +64,7 @@ function EventLink({ href }: { href: string }) {
       <Link
         to="/chapters/$slug"
         params={{ slug }}
+        data-tour="read-on"
         className="mt-3 inline-flex min-h-11 items-center text-[0.7rem] tracking-[0.14em] text-brass uppercase"
       >
         Read on
