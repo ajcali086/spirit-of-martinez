@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { GuideVideo } from "@/components/GuideVideo";
 import { PageHero } from "@/components/PageHero";
 import { counts } from "@/data/archive";
 import { chapters } from "@/data/chapters";
@@ -117,6 +118,8 @@ function BetaPage() {
             );
           })}
         </ul>
+
+        <GuideVideo className="mt-12" heading="How to read it alongside the site" />
       </div>
 
       <section className="border-y border-rule bg-ink-soft">

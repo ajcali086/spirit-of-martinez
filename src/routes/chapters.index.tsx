@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Headphones } from "lucide-react";
 import { ContinueCard } from "@/components/ContinueCard";
+import { GuideVideo } from "@/components/GuideVideo";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/PageHero";
 import { chapters } from "@/data/chapters";
@@ -34,6 +35,10 @@ function ChaptersIndex() {
         </Link>{" "}
         — Chemnitz, the first morning.
       </p>
+      <GuideVideo
+        className="mx-auto max-w-3xl px-4 pt-8 sm:px-6"
+        heading="Reading the novel? A short guide"
+      />
       <ol className="mx-auto max-w-3xl px-4 pt-6 pb-12 sm:px-6 sm:pb-16">
         {chapters.map((ch) => (
           <li key={ch.slug} className="border-b border-rule">
