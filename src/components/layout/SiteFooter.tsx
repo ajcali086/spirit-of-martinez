@@ -50,6 +50,13 @@ export function SiteFooter() {
             Martinez, California · 335th Bomb Squadron, 95th Bomb Group · Station 119, Horham
           </p>
           <div className="flex flex-wrap items-center gap-x-6">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("som-open-tour"))}
+              className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-fog/70 uppercase hover:text-brass"
+            >
+              Site guide
+            </button>
             <Link
               to="/make-one"
               className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-fog/70 uppercase hover:text-brass"

@@ -29,7 +29,7 @@ function AircraftPage() {
           height={503}
           className="mb-12 h-28 w-auto max-w-full sm:h-40"
         />
-        <dl className="flex flex-wrap gap-px bg-rule">
+        <dl data-tour="specs" className="flex flex-wrap gap-px bg-rule">
           {aircraft.specs.map((s) => (
             <div
               key={s.label}

@@ -35,7 +35,7 @@ function ArchivePage() {
 
       <SevenNumbers />
 
-      <section className="border-y border-rule bg-ink-soft">
+      <section data-tour="decorations" className="border-y border-rule bg-ink-soft">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className="kicker">Decorations</h2>
           <ul className="mt-6 divide-y divide-rule border-y border-rule">
@@ -52,7 +52,7 @@ function ArchivePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 pb-28 sm:px-6">
+      <section data-tour="objects" className="mx-auto max-w-6xl px-4 py-14 pb-28 sm:px-6">
         <h2 className="kicker">Objects</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {artifacts.map((a) => {
@@ -119,13 +119,13 @@ function ArchivePage() {
             These document a dirt strip, a wet street, a handshake, a name on the
             nose, and the papers that would not agree.
           </p>
-          <div className="mt-10">
+          <div data-tour="catalog" className="mt-10">
             <ObjectCatalog />
           </div>
         </div>
       </section>
 
-      <section className="border-t border-paper-deep bg-paper text-ink">
+      <section data-tour="open-questions" className="border-t border-paper-deep bg-paper text-ink">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
           <h2 className="font-sans text-[0.72rem] tracking-[0.22em] text-feather uppercase">
             Questions left open
