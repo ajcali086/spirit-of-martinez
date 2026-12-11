@@ -47,6 +47,7 @@ export function SiteHeader() {
           className="relative z-20 flex size-11 shrink-0 items-center justify-center text-paper lg:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
+          data-tour="menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
@@ -62,6 +63,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 to={item.href}
+                data-tour={item.href === "/chapters" ? "history-link" : undefined}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "min-h-11 px-3 py-2 text-[0.78rem] tracking-[0.14em] uppercase transition-colors",

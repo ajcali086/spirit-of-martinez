@@ -511,3 +511,104 @@ h1.is-reading,
   font-size: 0.55rem;
   font-weight: 500;
 }
+
+/* The reading guide: the page dims, the lit control stays usable, a card points at it. */
+.som-tour-lit {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  box-shadow: 0 0 0 100vmax rgba(14, 12, 10, 0.74);
+}
+.som-tour-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(14, 12, 10, 0.74);
+}
+.som-tour-corner {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0 solid var(--color-brass);
+}
+.som-tour-corner.tl { top: -4px; left: -4px; border-top-width: 2px; border-left-width: 2px; }
+.som-tour-corner.tr { top: -4px; right: -4px; border-top-width: 2px; border-right-width: 2px; }
+.som-tour-corner.bl { bottom: -4px; left: -4px; border-bottom-width: 2px; border-left-width: 2px; }
+.som-tour-corner.br { bottom: -4px; right: -4px; border-bottom-width: 2px; border-right-width: 2px; }
+.som-tour-card {
+  position: fixed;
+  z-index: 71;
+  border: 1px solid var(--color-rule);
+  border-top: 2px solid var(--color-brass);
+  background: var(--color-ink-soft);
+  color: var(--color-paper);
+  padding: 1.1rem 1.25rem 1rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.som-tour-arrow { position: absolute; color: var(--color-brass); }
+.som-tour-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+.som-tour-count {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.som-tour-title {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  font-weight: 500;
+}
+.som-tour-body {
+  margin-top: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-fog);
+}
+.som-tour-tip {
+  margin-top: 0.8rem;
+  border-left: 2px solid var(--color-brass-dim);
+  padding-left: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+.som-tour-dots { display: flex; gap: 0.3rem; margin-top: 1rem; }
+.som-tour-dots li { height: 2px; flex: 1; background: var(--color-rule); }
+.som-tour-dots li[data-on="true"] { background: var(--color-brass); }
+.som-tour-skip,
+.som-tour-back,
+.som-tour-next {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.som-tour-skip { padding-left: 0; color: var(--color-muted); }
+.som-tour-skip:hover { color: var(--color-paper); }
+.som-tour-back { border: 1px solid var(--color-fog); color: var(--color-paper); }
+.som-tour-back:hover { border-color: var(--color-brass); color: var(--color-brass); }
+.som-tour-next { background: var(--color-brass); color: var(--color-ink); }
+.som-tour-next:hover { background: var(--color-paper); }
+.som-tour-skip:focus-visible,
+.som-tour-back:focus-visible,
+.som-tour-next:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .som-tour-lit { transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease; }
+  .som-tour-card { transition: left 0.25s ease, top 0.25s ease; }
+}
