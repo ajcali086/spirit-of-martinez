@@ -52,6 +52,7 @@ export function TextSize({ onAnnounce }: { onAnnounce?: (message: string) => voi
     <div
       role="group"
       aria-label="Text size"
+      data-tour="text-size"
       className="inline-flex items-stretch border border-fog/40 text-paper"
     >
       <button

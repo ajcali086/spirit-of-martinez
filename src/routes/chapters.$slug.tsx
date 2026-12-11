@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, redirect, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Headphones, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, Headphones, Play } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { useFloatingClearance } from "@/components/layout/useFloatingClearance";
@@ -12,6 +12,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { SharePassage } from "@/components/SharePassage";
 import { TextSize } from "@/components/TextSize";
 import { ContinueTracker } from "@/components/ContinueTracker";
+import { ReadingGuide } from "@/components/ReadingGuide";
 import { SiteImage } from "@/components/SiteImage";
 import { useReadingFollow } from "@/components/ReadingFollow";
 import { PlayFromHere, SeekHint, useParagraphDoubleTap } from "@/components/ParagraphSeek";
@@ -74,7 +75,7 @@ function ChapterPage() {
   const navigate = Route.useNavigate();
   const [moments, setMoments] = useState(loaded);
   const hash = useRouterState({ select: (s) => s.location.hash });
-  const { offer, play, playFrom, track, dockedChapter } = useBookAudio();
+  const { offer, play, playFrom, track, dockedChapter, playing } = useBookAudio();
   const { activeId } = useReadingFollow(slug);
   const chapter = chapterBySlug(slug);
   useDoorDeconflict(slug);
@@ -217,6 +218,9 @@ function ChapterPage() {
   return (
     <SiteShell>
       <ContinueTracker kind="chapter" slug={chapter.slug} />
+      <ReadingGuide
+        eligible={Boolean(chapter.audio) && !playing && startAt == null && !hash}
+      />
       {headerHidden && !footerInView ? (
         <button
           type="button"
@@ -300,6 +304,16 @@ function ChapterPage() {
               >
                 Hide header
               </button>
+              {chapter.audio ? (
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event("som-open-guide"))}
+                  className="inline-flex min-h-12 items-center gap-2 border border-fog/40 px-5 font-sans text-sm tracking-[0.12em] text-paper uppercase hover:border-brass hover:text-brass"
+                >
+                  <Compass className="size-4" aria-hidden />
+                  Reading guide
+                </button>
+              ) : null}
               <span className="sr-only" aria-live="polite">
                 {notice}
               </span>

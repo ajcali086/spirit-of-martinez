@@ -764,6 +764,7 @@ function PlayerBar({
               className="flex size-11 shrink-0 items-center justify-center text-brass hover:text-paper"
               aria-label={label}
               aria-keyshortcuts="Space"
+              data-tour="play"
             >
               {playing ? (
                 <Pause className="size-5 fill-current" />
@@ -798,6 +799,7 @@ function PlayerBar({
               onClick={music ? onDockMusic : onDockChapter}
               className="flex size-11 shrink-0 items-center justify-center text-muted hover:text-paper sm:order-last"
               aria-label={music ? "Hide Skywatch Silence" : "Hide reading"}
+              data-tour="hide-player"
             >
               <X className="size-4" />
             </button>
@@ -849,6 +851,7 @@ function PlayerBar({
                 type="button"
                 onClick={() => onFollow(!follow)}
                 aria-pressed={follow}
+                data-tour="follow"
                 className={`inline-flex min-h-11 shrink-0 items-center px-1.5 font-sans text-[0.62rem] tracking-[0.14em] uppercase sm:px-2 sm:tracking-[0.16em] ${
                   follow ? "text-brass" : "text-muted hover:text-paper"
                 }`}
