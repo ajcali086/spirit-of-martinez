@@ -18,6 +18,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as BothStandRouteImport } from './routes/both-stand'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as KeptRouteImport } from './routes/kept'
+import { Route as MakeOneRouteImport } from './routes/make-one'
 import { Route as MissionsRouteImport } from './routes/missions'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as TimelineRouteImport } from './routes/timeline'
@@ -72,6 +73,11 @@ const ContactRoute = ContactRouteImport.update({
 const KeptRoute = KeptRouteImport.update({
   id: '/kept',
   path: '/kept',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MakeOneRoute = MakeOneRouteImport.update({
+  id: '/make-one',
+  path: '/make-one',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionsRoute = MissionsRouteImport.update({
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/both-stand': typeof BothStandRoute
   '/contact': typeof ContactRoute
   '/kept': typeof KeptRoute
+  '/make-one': typeof MakeOneRoute
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/both-stand': typeof BothStandRoute
   '/contact': typeof ContactRoute
   '/kept': typeof KeptRoute
+  '/make-one': typeof MakeOneRoute
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
@@ -178,6 +186,7 @@ export interface FileRoutesById {
   '/both-stand': typeof BothStandRoute
   '/contact': typeof ContactRoute
   '/kept': typeof KeptRoute
+  '/make-one': typeof MakeOneRoute
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
@@ -201,6 +210,7 @@ export interface FileRouteTypes {
     | '/both-stand'
     | '/contact'
     | '/kept'
+    | '/make-one'
     | '/missions'
     | '/sources'
     | '/timeline'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
     | '/both-stand'
     | '/contact'
     | '/kept'
+    | '/make-one'
     | '/missions'
     | '/sources'
     | '/timeline'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/both-stand'
     | '/contact'
     | '/kept'
+    | '/make-one'
     | '/missions'
     | '/sources'
     | '/timeline'
@@ -265,6 +277,7 @@ export interface RootRouteChildren {
   BothStandRoute: typeof BothStandRoute
   ContactRoute: typeof ContactRoute
   KeptRoute: typeof KeptRoute
+  MakeOneRoute: typeof MakeOneRoute
   MissionsRoute: typeof MissionsRoute
   SourcesRoute: typeof SourcesRoute
   TimelineRoute: typeof TimelineRoute
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       path: '/kept'
       fullPath: '/kept'
       preLoaderRoute: typeof KeptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/make-one': {
+      id: '/make-one'
+      path: '/make-one'
+      fullPath: '/make-one'
+      preLoaderRoute: typeof MakeOneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/missions': {
@@ -425,6 +445,7 @@ const rootRouteChildren: RootRouteChildren = {
   BothStandRoute: BothStandRoute,
   ContactRoute: ContactRoute,
   KeptRoute: KeptRoute,
+  MakeOneRoute: MakeOneRoute,
   MissionsRoute: MissionsRoute,
   SourcesRoute: SourcesRoute,
   TimelineRoute: TimelineRoute,

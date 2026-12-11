@@ -49,14 +49,22 @@ export function SiteFooter() {
           <p className="text-[0.7rem] tracking-wide text-fog">
             Martinez, California · 335th Bomb Squadron, 95th Bomb Group · Station 119, Horham
           </p>
-          {/* The curator's workbench (public/admin/, Sveltia CMS): the CMS's whole public surface. */}
-          <a
-            href="/admin/index.html"
-            data-admin
-            className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-fog/70 uppercase hover:text-brass"
-          >
-            Curator sign-in
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <Link
+              to="/make-one"
+              className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-fog/70 uppercase hover:text-brass"
+            >
+              Make one for your family
+            </Link>
+            {/* The curator's workbench (public/admin/, Sveltia CMS): the CMS's whole public surface. */}
+            <a
+              href="/admin/index.html"
+              data-admin
+              className="inline-flex min-h-11 items-center text-[0.68rem] tracking-[0.16em] text-fog/70 uppercase hover:text-brass"
+            >
+              Curator sign-in
+            </a>
+          </div>
         </div>
       </div>
     </footer>
