@@ -1,0 +1,5 @@
+# Found a security problem on spiritofmartinez.com? Please tell me privately.
+Contact: mailto:beta@spiritofmartinez.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://www.spiritofmartinez.com/.well-known/security.txt
