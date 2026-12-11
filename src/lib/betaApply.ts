@@ -2,10 +2,17 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { NDA_VERSION, NOVEL, ndaPlainText, ndaTitle } from "@/data/betaNda";
 import { type Application, applicationSchema } from "@/data/betaQuestions";
+import { createLimiter, waitPhrase } from "@/lib/rateLimit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export const BETA_INBOX = "beta@spiritofmartinez.com";
 
 export type ApplyResult = { ok: true; copySent: boolean } | { ok: false; error: string };
+
+/** Five applications an hour from one address; a looser cap across everyone as a flood guard. */
+const perAddress = createLimiter({ limit: 5, windowMs: 60 * 60 * 1000 });
+const everyone = createLimiter({ limit: 60, windowMs: 60 * 60 * 1000, maxKeys: 1 });
+let honeypotHits = 0;
 
 /**
  * Sends a beta reader's questionnaire and signed agreement to the beta inbox
@@ -16,8 +23,43 @@ export type ApplyResult = { ok: true; copySent: boolean } | { ok: false; error: 
 export const submitBetaApplication = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => applicationSchema.parse(data))
   .handler(async ({ data }): Promise<ApplyResult> => {
-    // A filled hidden field means a bot. Say yes and send nothing.
-    if (data.website) return { ok: true, copySent: false };
+    const ip = safe(() => getRequestIP({ xForwardedFor: true })) ?? "unknown";
+
+    // Every attempt counts, bots included, before anything is sent.
+    const own = ip === "unknown" ? ({ ok: true } as const) : perAddress.check(ip);
+    const all = everyone.check("all");
+    if (!own.ok || !all.ok) {
+      const wait = !own.ok ? own.retryAfterMs : !all.ok ? all.retryAfterMs : 0;
+      console.warn(`beta apply: rate limited (${!own.ok ? "address" : "flood guard"})`);
+      return {
+        ok: false,
+        error: `Too many applications from this connection just now; try again in ${waitPhrase(wait)}.`,
+      };
+    }
+
+    // A filled hidden field means a bot. Say yes and send nothing, but keep count.
+    if (data.website) {
+      honeypotHits += 1;
+      console.warn(`beta apply: honeypot tripped (${honeypotHits} on this instance)`);
+      return { ok: true, copySent: false };
+    }
+
+    // The human check is on once TURNSTILE_SECRET_KEY is set (with the site key on the page).
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+    if (turnstileSecret) {
+      const human = await verifyTurnstile({
+        secret: turnstileSecret,
+        token: data.turnstile ?? "",
+        ip,
+      });
+      if (!human) {
+        console.warn("beta apply: human check failed");
+        return {
+          ok: false,
+          error: "We couldn’t confirm you’re human. Reload the page and try again.",
+        };
+      }
+    }
 
     const key = process.env.RESEND_API_KEY;
     if (!key) {
@@ -30,7 +72,7 @@ export const submitBetaApplication = createServerFn({ method: "POST" })
     const signedAt = new Date().toISOString();
     const signed: Signed = {
       at: signedAt,
-      ip: safe(() => getRequestIP({ xForwardedFor: true })) ?? "unknown",
+      ip,
       agent: safe(() => getRequestHeader("user-agent")) ?? "unknown",
     };
 
