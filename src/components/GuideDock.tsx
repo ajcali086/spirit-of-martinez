@@ -97,7 +97,7 @@ export function GuideDock() {
       {footerInView ? null : (
         <div
           ref={rootRef}
-          className="fixed bottom-[calc(1rem+var(--dock-h,0px))] left-4 z-40 sm:bottom-[calc(1.5rem+var(--dock-h,0px))] sm:left-6"
+          className="fixed bottom-4 left-[calc(1rem+var(--dock-left,0px))] z-40 sm:bottom-6 sm:left-[calc(1.5rem+var(--dock-left,0px))]"
         >
           {menuOpen ? (
             <div
@@ -125,11 +125,14 @@ export function GuideDock() {
             data-tour="guide-dock"
             aria-haspopup="menu"
             aria-expanded={menuOpen}
+            aria-label="Guide"
             onClick={() => (hasPage ? setMenuOpen((v) => !v) : start("site"))}
-            className="flex h-11 items-center gap-2 border border-fog/35 bg-ink/90 px-3 text-brass backdrop-blur-md hover:border-brass hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="flex h-11 min-w-11 items-center justify-center gap-2 border border-fog/35 bg-ink/90 px-3 text-brass backdrop-blur-md hover:border-brass hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
           >
             <Compass className="size-4" aria-hidden />
-            <span className="font-sans text-[0.68rem] tracking-[0.16em] uppercase">Guide</span>
+            <span className="hidden font-sans text-[0.68rem] tracking-[0.16em] uppercase sm:inline">
+              Guide
+            </span>
           </button>
         </div>
       )}

@@ -472,9 +472,12 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       "--dock-h",
       showMusicDock || showChapterDock ? "4.25rem" : "0px",
     );
+    // The Guide button shares the dock row: it moves right to clear the chapter button.
+    document.documentElement.style.setProperty("--dock-left", showChapterDock ? "3.25rem" : "0px");
     return () => {
       document.documentElement.style.setProperty("--player-h", "0px");
       document.documentElement.style.setProperty("--dock-h", "0px");
+      document.documentElement.style.setProperty("--dock-left", "0px");
     };
   }, [track, musicDocked, chapterResume]);
 
