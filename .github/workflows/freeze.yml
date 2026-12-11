@@ -6,8 +6,9 @@
 # (or updates the one already open). Until that merges, the new IDs are
 # provisional.
 #
-# Needs Settings → Actions → General → "Allow GitHub Actions to create and
-# approve pull requests".
+# Opens the pull request itself if Settings → Actions → General → "Allow
+# GitHub Actions to create and approve pull requests" is on. If it is off, the
+# branch is still pushed and the run says where to open the pull request.
 name: Freeze new IDs
 
 on:
@@ -63,5 +64,11 @@ jobs:
             gh pr edit "$HEAD_BRANCH" --body "$body"
             echo "Updated the open freeze pull request."
           else
-            gh pr create --base "$BASE" --head "$HEAD_BRANCH" --title "Freeze newly published IDs" --body "$body"
+            if ! gh pr create --base "$BASE" --head "$HEAD_BRANCH" --title "Freeze newly published IDs" --body "$body"; then
+              # The repository may not allow Actions to open pull requests. The branch
+              # is pushed, so say where to open it by hand rather than fail the run.
+              url="https://github.com/${GITHUB_REPOSITORY}/compare/${BASE}...${HEAD_BRANCH}?expand=1"
+              echo "::warning title=Freeze pull request not opened::Open it by hand: ${url}"
+              echo "Frozen IDs are on \`${HEAD_BRANCH}\`. Actions couldn't open the pull request; [open it here](${url})." >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi
