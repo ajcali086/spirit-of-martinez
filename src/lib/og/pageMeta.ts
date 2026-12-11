@@ -178,6 +178,11 @@ export const INDEX_META: Record<string, { title: string; description: string }> 
     description:
       "Every place the history leaves two records in disagreement, and why neither is settled.",
   },
+  "/make-one": {
+    title: "A site like this, for your family · The Spirit of Martinez",
+    description:
+      "Memorial, family history and book companion websites, built the way this archive was: sources kept, corrections tracked, disagreements shown.",
+  },
   "/contact": {
     title: "Write to us · The Spirit of Martinez",
     description:

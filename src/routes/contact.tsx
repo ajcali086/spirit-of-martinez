@@ -64,6 +64,16 @@ function ContactPage() {
             </li>
           ))}
           <li className="py-5">
+            <Link to="/make-one" className="group block">
+              <span className="font-display text-xl text-paper group-hover:text-brass">
+                You’d like a site like this for your family
+              </span>
+              <span className="mt-1 block leading-relaxed text-fog">
+                The curator builds them for other families, through Fiverr.
+              </span>
+            </Link>
+          </li>
+          <li className="py-5">
             <Link to="/beta" className="group block">
               <span className="font-display text-xl text-paper group-hover:text-brass">
                 You’d like to read the novel early
