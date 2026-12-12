@@ -15,7 +15,7 @@ export function paragraphCuesFor(slug: string, aligned?: ReadingCue[]) {
 
 /** Cue id of a section's first paragraph — matches the chapter renderer. */
 export function firstParagraphCueId(section: Section) {
-  let pIndex = 0;
+  const pIndex = 0;
   for (const b of section.blocks) {
     if (b.type !== "p") continue;
     const positional = `${section.id}-p${pIndex}`;

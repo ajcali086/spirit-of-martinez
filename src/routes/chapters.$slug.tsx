@@ -75,7 +75,7 @@ function ChapterPage() {
   const navigate = Route.useNavigate();
   const [moments, setMoments] = useState(loaded);
   const hash = useRouterState({ select: (s) => s.location.hash });
-  const { offer, play, playFrom, track, dockedChapter, playing } = useBookAudio();
+  const { offer, play, playFrom, track, dockedChapter } = useBookAudio();
   const { activeId } = useReadingFollow(slug);
   const chapter = chapterBySlug(slug);
   useDoorDeconflict(slug);
@@ -216,11 +216,9 @@ function ChapterPage() {
     track?.kind === "music";
 
   return (
-    <SiteShell>
+    <SiteShell reservePlayer={Boolean(chapter.audio)}>
       <ContinueTracker kind="chapter" slug={chapter.slug} />
-      <ReadingGuide
-        eligible={Boolean(chapter.audio) && !playing && startAt == null && !hash}
-      />
+      <ReadingGuide />
       {headerHidden && !footerInView ? (
         <button
           type="button"

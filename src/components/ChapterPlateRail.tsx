@@ -41,7 +41,7 @@ export function ChapterPlateRail({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex min-h-11 w-full items-center justify-between px-4 py-3 font-sans text-[0.68rem] tracking-[0.18em] text-muted uppercase hover:text-ink sm:px-6"
+        className="flex min-h-11 w-full items-center justify-between px-4 py-3 font-sans text-[0.68rem] tracking-[0.18em] text-ink-soft uppercase hover:text-ink sm:px-6"
       >
         <span>
           In this chapter · {items.length} plate{items.length === 1 ? "" : "s"}
