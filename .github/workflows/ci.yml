@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      # The image and paragraph-ID script tests are Python and need Pillow.
+      - run: python3 -m pip install pillow
       - run: npm test
       # The museum model: frozen IDs, the published text, corrections, the readings' cues.
       - run: npm run check:model
