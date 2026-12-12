@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { GuideVideo } from "@/components/GuideVideo";
+import { NovelCover } from "@/components/NovelCover";
 import { PageHero } from "@/components/PageHero";
 import { counts } from "@/data/archive";
 import { chapters } from "@/data/chapters";
@@ -81,15 +82,25 @@ function BetaPage() {
       />
 
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="font-display text-xl leading-relaxed text-paper sm:text-2xl">
-          A multigenerational novel rooted in Martinez: immigration, industry, war, and the people
-          who built a life here.
-        </p>
-        <p className="mt-5 leading-relaxed text-fog">
-          Help shape the final edition of <em>{NOVEL}</em>, a historical novel of an Italian
-          immigrant family, the Spirit of Martinez, and a community in wartime. This site is its
-          historical companion: the records, photographs and chapters the novel grew from.
-        </p>
+        <div className="flex flex-col items-start gap-8 sm:flex-row sm:gap-10">
+          <div className="mx-auto w-3/5 max-w-[14rem] shrink-0 sm:mx-0 sm:w-56">
+            <NovelCover
+              sizes="(min-width: 640px) 224px, 60vw"
+              className="block w-full border border-rule shadow-2xl shadow-black/50"
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="font-display text-xl leading-relaxed text-paper sm:text-2xl">
+              A multigenerational novel rooted in Martinez: immigration, industry, war, and the
+              people who built a life here.
+            </p>
+            <p className="mt-5 leading-relaxed text-fog">
+              Help shape the final edition of <em>{NOVEL}</em>, a historical novel of an Italian
+              immigrant family, the Spirit of Martinez, and a community in wartime. This site is its
+              historical companion: the records, photographs and chapters the novel grew from.
+            </p>
+          </div>
+        </div>
 
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {plates.map((id) => {

@@ -225,6 +225,7 @@
   "martinez-airfield": {"width":1792,"height":1008,"variants":[[480,"martinez-airfield-480w.webp"],[800,"martinez-airfield-800w.webp"],[1200,"martinez-airfield-1200w.webp"],[1600,"martinez-airfield-1600w.webp"],[1792,"martinez-airfield.webp"]]},
   "missions-banner": {"width":1500,"height":599,"variants":[[480,"missions-banner-480w.webp"],[800,"missions-banner-800w.webp"],[1200,"missions-banner-1200w.webp"],[1500,"missions-banner.webp"]]},
   "noses-hero": {"width":1125,"height":460,"variants":[[480,"noses-hero-480w.webp"],[800,"noses-hero-800w.webp"],[1125,"noses-hero.webp"]]},
+  "novel-cover": {"width":1200,"height":1800,"variants":[[480,"novel-cover-480w.webp"],[800,"novel-cover-800w.webp"],[1200,"novel-cover.webp"]]},
   "og/airfield": {"width":1200,"height":630,"variants":[[480,"og/airfield-480w.webp"],[800,"og/airfield-800w.webp"],[1200,"og/airfield.webp"]]},
   "og/b17-nose": {"width":1200,"height":630,"variants":[[480,"og/b17-nose-480w.webp"],[800,"og/b17-nose-800w.webp"],[1200,"og/b17-nose.webp"]]},
   "og/chowhound-banner": {"width":1200,"height":630,"variants":[[480,"og/chowhound-banner-480w.webp"],[800,"og/chowhound-banner-800w.webp"],[1200,"og/chowhound-banner.webp"]]},

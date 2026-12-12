@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { NovelCover } from "@/components/NovelCover";
 import { PageHero } from "@/components/PageHero";
 import { NDA_VERSION, NOVEL, ndaClauses, ndaIntro, ndaTitle } from "@/data/betaNda";
 import {
@@ -127,13 +128,19 @@ function ApplyPage() {
           <Sent copySent={state.copySent} email={state.email} />
         ) : (
           <form onSubmit={onSubmit} noValidate className="space-y-14">
-            <p className="leading-relaxed text-fog">
-              It takes about ten minutes. Your answers and your signed agreement go straight to{" "}
-              {BETA_INBOX}, and you’ll get a copy of the agreement by email.{" "}
-              <Link to="/beta" className="text-brass hover:text-paper">
-                About the beta read
-              </Link>
-            </p>
+            <div className="flex items-start gap-5">
+              <NovelCover
+                sizes="96px"
+                className="w-20 shrink-0 border border-rule shadow-lg shadow-black/40 sm:w-24"
+              />
+              <p className="leading-relaxed text-fog">
+                It takes about ten minutes. Your answers and your signed agreement go straight to{" "}
+                {BETA_INBOX}, and you’ll get a copy of the agreement by email.{" "}
+                <Link to="/beta" className="text-brass hover:text-paper">
+                  About the beta read
+                </Link>
+              </p>
+            </div>
 
             {/* People never see this; bots fill it. */}
             <div aria-hidden="true" className="hidden">
