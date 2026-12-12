@@ -31,7 +31,7 @@ import { figureAnchorId, figureRail, shownInlineFigures } from "@/lib/figureLayo
 import { parseStartParam } from "@/lib/passageShare";
 import { sectionSeeksFor, type SectionSeek } from "@/data/sectionSeeks";
 import type { Block, Chapter, PhotoId, Section } from "@/data/types";
-import { pageMeta, bannerOgImage } from "@/lib/og/pageMeta";
+import { pageMeta, bannerOgImage, chapterJsonLd, jsonLdScript } from "@/lib/og/pageMeta";
 import { readPlace, writePlace } from "@/lib/bookmark";
 import { seekStarts } from "@/lib/paragraphSeek";
 import { beginPassageFind } from "@/lib/passageFind";
@@ -58,12 +58,15 @@ export const Route = createFileRoute("/chapters/$slug")({
   head: ({ params }) => {
     const chapter = chapterBySlug(params.slug);
     if (!chapter) return {};
-    return pageMeta({
-      title: `Chapter ${chapter.number} — ${chapter.title} · The Spirit of Martinez`,
-      description: chapter.dek,
-      path: `/chapters/${chapter.slug}`,
-      ...bannerOgImage(chapter.image, chapter.imageAlt),
-    });
+    return {
+      ...pageMeta({
+        title: `Chapter ${chapter.number} — ${chapter.title} · The Spirit of Martinez`,
+        description: chapter.dek,
+        path: `/chapters/${chapter.slug}`,
+        ...bannerOgImage(chapter.image, chapter.imageAlt),
+      }),
+      scripts: [jsonLdScript(chapterJsonLd(chapter))],
+    };
   },
   component: ChapterPage,
 });

@@ -19,8 +19,9 @@ import { getRequest } from "@tanstack/react-start/server";
  * top-level GET navigations (how the OAuth callback and normal page loads
  * arrive). Every cross-site / same-site *scripted* request is rejected.
  * Together with `__Host-` cookies and Better Auth's `trustedOrigins`, this
- * closes the sibling-tenant attack surface. Enforced at the `authMiddleware`
- * chokepoint (see `middleware.ts`).
+ * closes the sibling-tenant attack surface. Used by the app-data server layer.
+ * (The sign-in code that once sat beside this file was removed: this site has no
+ * sign-in. Only this guard stays.)
  */
 export class CrossSiteRequestError extends Error {
   readonly status = 403;
