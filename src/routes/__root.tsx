@@ -1,8 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { BookAudioProvider } from "@/components/layout/BookAudio";
-import { SITE_DESCRIPTION } from "@/lib/og/pageMeta";
+import { SITE_DESCRIPTION, jsonLdScript, siteJsonLd } from "@/lib/og/pageMeta";
 import { TEXT_SCALE_BOOT } from "@/lib/textScale";
 import appCss from "../styles.css?url";
 
@@ -20,6 +19,7 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#141210" },
     ],
+    scripts: [jsonLdScript(siteJsonLd)],
     links: [
       {
         rel: "preload",
@@ -60,11 +60,9 @@ function RootDocument() {
       </head>
       <body className="bg-ink text-paper font-sans">
         <PreviewHostBridge />
-        <AuthProvider>
-          <BookAudioProvider>
-            <Outlet />
-          </BookAudioProvider>
-        </AuthProvider>
+        <BookAudioProvider>
+          <Outlet />
+        </BookAudioProvider>
         <Scripts />
       </body>
     </html>

@@ -213,3 +213,46 @@ export function sitePageMeta(path: string, image = "/og.jpg") {
     imageAlt: page.title,
   });
 }
+
+/**
+ * A JSON-LD block for a route's `head().scripts`. `<` is escaped so no string in the data
+ * can close the script tag.
+ */
+export function jsonLdScript(data: Record<string, unknown>) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(
+      /</g,
+      "\\u003c",
+    ),
+  };
+}
+
+export const siteJsonLd = {
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  name: SITE_TITLE,
+  url: `${SITE}/`,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en",
+} as const;
+
+/** One chapter of the history, as an Article that belongs to the site. */
+export function chapterJsonLd(chapter: {
+  number: number;
+  title: string;
+  dek: string;
+  slug: string;
+  image: string;
+}) {
+  return {
+    "@type": "Article",
+    headline: `Chapter ${chapter.number}: ${chapter.title}`,
+    description: chapter.dek,
+    url: canonicalUrl(`/chapters/${chapter.slug}`),
+    image: assetUrl(chapter.image),
+    inLanguage: "en",
+    isPartOf: { "@id": siteJsonLd["@id"] },
+    publisher: { "@type": "Organization", name: SITE_TITLE, url: `${SITE}/` },
+  };
+}

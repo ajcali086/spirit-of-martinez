@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { assetUrl, bannerOgImage, canonicalUrl, pageMeta, plateOgImage, sitePageMeta } from "./pageMeta.ts";
+import { assetUrl, bannerOgImage, canonicalUrl, chapterJsonLd, jsonLdScript, pageMeta, plateOgImage, siteJsonLd, sitePageMeta } from "./pageMeta.ts";
 
 describe("canonicalUrl", () => {
   it("is always www, never apex", () => {
@@ -146,5 +146,20 @@ describe("pageMeta", () => {
     assert.equal(share.image, "/images/og/missions-banner.jpg");
     assert.equal(share.imageWidth, 1200);
     assert.equal(share.imageHeight, 630);
+  });
+
+  it("writes JSON-LD that cannot close its own script tag", () => {
+    const s = jsonLdScript({ "@type": "WebSite", name: "a </script><b>" });
+    assert.equal(s.type, "application/ld+json");
+    assert.ok(!s.children.includes("</script>"));
+    assert.equal(JSON.parse(s.children)["@context"], "https://schema.org");
+    assert.equal(JSON.parse(s.children).name, "a </script><b>");
+  });
+
+  it("describes a chapter as an article that belongs to the site", () => {
+    const ld = chapterJsonLd({ number: 9, title: "Mission One", dek: "d", slug: "mission-one", image: "/images/x.jpg" });
+    assert.equal(ld["@type"], "Article");
+    assert.equal(ld.url, "https://www.spiritofmartinez.com/chapters/mission-one");
+    assert.equal(ld.isPartOf["@id"], siteJsonLd["@id"]);
   });
 });
