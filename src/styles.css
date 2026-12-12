@@ -43,7 +43,7 @@
   --color-brass-dim: #8a6e32;
   --color-olive: #5c6b47;
   --color-feather: #8e3a32;
-  --color-muted: #7a7366;
+  --color-muted: #8f8777;
   --color-fog: #cfc6b2;
   --color-rule: #3a342c;
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
@@ -204,6 +204,13 @@ body.reading-focus [data-site-header] {
 
 .prose-archive .mission-kicker + p {
   margin-top: 0.4rem;
+}
+
+/* Links inside running text are underlined: colour alone isn't enough. */
+.prose-archive p a:not(.mission-kicker a) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .prose-archive .mission-kicker a {
@@ -389,7 +396,7 @@ h1.is-reading,
 }
 .mission-map .leaflet-control-attribution {
   background: rgb(20 18 16 / 0.88) !important;
-  color: #7a7366 !important;
+  color: #8f8777 !important;
   font-size: 0.65rem;
 }
 .mission-map .leaflet-popup-content-wrapper {
@@ -434,7 +441,7 @@ h1.is-reading,
   margin: 0.6rem 0 0;
   font-size: 0.68rem;
   line-height: 1.45;
-  color: #7a7366;
+  color: #8f8777;
 }
 .mission-map .chart-transcript {
   margin-top: 0.6rem;
@@ -450,7 +457,7 @@ h1.is-reading,
   line-height: 1.4;
 }
 .mission-map .chart-row span {
-  color: #7a7366;
+  color: #8f8777;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -611,4 +618,20 @@ h1.is-reading,
 @media (prefers-reduced-motion: no-preference) {
   .som-tour-lit { transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease; }
   .som-tour-card { transition: left 0.25s ease, top 0.25s ease; }
+}
+
+/* The muted grey is tuned for the dark ground. On paper it goes darker. */
+.bg-paper .text-muted,
+.bg-paper-deep .text-muted,
+.bg-paper.text-muted,
+.bg-paper input::placeholder,
+input.bg-paper::placeholder {
+  color: #6a6356;
+}
+
+/* Keyboard tips mean nothing on a touch screen. */
+@media (pointer: coarse) {
+  .som-tour-tip[data-kbd] {
+    display: none;
+  }
 }

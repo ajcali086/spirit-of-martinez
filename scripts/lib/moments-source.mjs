@@ -57,7 +57,7 @@ export function decodeEntities(s) {
 }
 
 // Opening tag with properly quoted attributes (class values may contain ">").
-const OPEN_TAG = /<([a-zA-Z][\w-]*)((?:\s+[^\s"'<>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/g;
+const OPEN_TAG = /<([a-zA-Z][\w-]*)((?:\s+[^\s"'<>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/g;
 const ATTR_CUE = /\sdata-cue\s*=\s*"([^"]*)"/;
 
 // Decorations inside a paragraph that are not part of the spoken text:

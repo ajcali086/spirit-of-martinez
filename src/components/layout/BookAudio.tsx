@@ -415,7 +415,6 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       }
       el.src = trackSrc(track);
       el.loop = track.kind === "music";
-      if (track.kind === "chapter") primeAudioBuffer(trackSrc(track));
     }
     if (pendingPlay.current) {
       pendingPlay.current = false;
@@ -541,7 +540,11 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
         onPlay={(e) => {
           setPlaying(true);
           setEnded(false);
-          if (trackRef.current?.kind === "chapter") hasPlayed.current = true;
+          if (trackRef.current?.kind === "chapter") {
+            hasPlayed.current = true;
+            // Warm the cache for sharing a clip, but only once someone presses play.
+            primeAudioBuffer(trackSrc(trackRef.current));
+          }
           applyTime(e.currentTarget, intended.current);
         }}
         onPause={() => {

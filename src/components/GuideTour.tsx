@@ -246,7 +246,11 @@ export function GuideTour({
         </div>
         <h2 className="som-tour-title">{step.title}</h2>
         <p className="som-tour-body">{step.body}</p>
-        {step.tip ? <p className="som-tour-tip">{step.tip}</p> : null}
+        {step.tip ? (
+          <p className="som-tour-tip" data-kbd={step.tip.startsWith("Keyboard") ? "" : undefined}>
+            {step.tip}
+          </p>
+        ) : null}
         <ol className="som-tour-dots" aria-hidden>
           {progress.map(({ i }) => (
             <li key={i} data-on={i <= index} />

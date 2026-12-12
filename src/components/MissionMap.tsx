@@ -135,7 +135,7 @@ export function MissionMap() {
 
         L.geoJSON(europe, {
           style: {
-            color: "#7a7366",
+            color: "#8f8777",
             weight: 0.8,
             fillColor: "#1c1a16",
             fillOpacity: 0.94,

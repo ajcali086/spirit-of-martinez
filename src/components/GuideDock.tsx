@@ -7,26 +7,18 @@ import { SITE_TOUR_KEY, guideForPath, siteTour } from "@/data/tours";
 
 type Which = "site" | "page";
 
-function seenSiteTour(): boolean {
-  try {
-    return Boolean(window.localStorage.getItem(SITE_TOUR_KEY));
-  } catch {
-    return true; // storage blocked: never nag
-  }
-}
-
 function rememberSiteTour() {
   try {
     window.localStorage.setItem(SITE_TOUR_KEY, "1");
   } catch {
-    /* offered again next visit */
+    /* nothing to remember */
   }
 }
 
 /**
  * The site-wide guide: a small button in the corner (like the music and resume buttons) that
- * offers a tour of the page you are on or of the whole site. The site tour also opens once,
- * by itself, on a first visit to the home page. Chapters keep their own reading guide.
+ * offers a tour of the page you are on or of the whole site. Nothing opens by
+ * itself: a visitor asks for a guide. Chapters keep their own reading guide.
  */
 export function GuideDock() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -48,13 +40,6 @@ export function GuideDock() {
     },
     [isChapter, pageSteps],
   );
-
-  // A first visit to the home page opens the site tour once.
-  useEffect(() => {
-    if (pathname !== "/" || seenSiteTour()) return;
-    const timer = window.setTimeout(() => setTour({ steps: siteTour, site: true }), 1600);
-    return () => window.clearTimeout(timer);
-  }, [pathname]);
 
   // Anything on the page (the footer link, say) can ask for the site tour.
   useEffect(() => {
