@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { GuideVideo } from "@/components/GuideVideo";
 import { NovelCover } from "@/components/NovelCover";
+import { NOVEL_BLURB, NOVEL_TAGLINE } from "@/data/novelBlurb";
 import { PageHero } from "@/components/PageHero";
 import { counts } from "@/data/archive";
 import { chapters } from "@/data/chapters";
@@ -91,8 +92,7 @@ function BetaPage() {
           </div>
           <div className="min-w-0">
             <p className="font-display text-xl leading-relaxed text-paper sm:text-2xl">
-              A multigenerational novel rooted in Martinez: immigration, industry, war, and the
-              people who built a life here.
+              {NOVEL_TAGLINE}
             </p>
             <p className="mt-5 leading-relaxed text-fog">
               Help shape the final edition of <em>{NOVEL}</em>, a historical novel of an Italian
@@ -100,6 +100,15 @@ function BetaPage() {
               historical companion: the records, photographs and chapters the novel grew from.
             </p>
           </div>
+        </div>
+
+        <div className="mt-12 space-y-5 border-t border-rule pt-10">
+          <h2 className="kicker">About the novel</h2>
+          {NOVEL_BLURB.map((para) => (
+            <p key={para.slice(0, 24)} className="leading-relaxed text-fog">
+              {para}
+            </p>
+          ))}
         </div>
 
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
