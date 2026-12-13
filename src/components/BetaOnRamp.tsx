@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AUTHOR, NOVEL } from "@/data/betaNda";
-import { photos } from "@/data/photos";
-import { webpSrcSet } from "@/lib/srcset";
+import { NovelCover } from "@/components/NovelCover";
 
 /**
  * The home page's ways into the beta read. Set to false when the beta read
@@ -38,23 +37,15 @@ const facts = [
 /** The full invitation, as a paper-toned band between museum rooms. */
 export function BetaBand() {
   if (!BETA_OPEN) return null;
-  const p = photos.counter;
   return (
     <section aria-labelledby="beta-band-heading" className="border-y border-rule bg-paper text-ink">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-14">
         <Link to="/beta" className="group block" tabIndex={-1} aria-hidden="true">
-          <img
-            src={`${p.src}.jpg`}
-            srcSet={webpSrcSet(p.src)}
-            sizes="(min-width: 768px) 480px, 100vw"
-            alt=""
+          <NovelCover
             loading="lazy"
-            decoding="async"
-            className="aspect-[4/3] w-full object-cover grayscale-[15%] transition-opacity group-hover:opacity-90"
+            sizes="(min-width: 768px) 288px, 60vw"
+            className="mx-auto block w-3/5 max-w-72 border border-ink/20 shadow-xl shadow-black/25 transition-opacity group-hover:opacity-90"
           />
-          <span className="mt-2 block text-[0.65rem] tracking-[0.16em] text-ink/60 uppercase">
-            {p.title} · Calicura Bros., Martinez
-          </span>
         </Link>
 
         <div>
