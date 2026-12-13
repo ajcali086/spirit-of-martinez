@@ -7,9 +7,9 @@ const ALT =
 export function NovelCover({ className, sizes }: { className?: string; sizes: string }) {
   return (
     <picture className="contents">
-      <source srcSet={webpSrcSet("/images/novel-cover.jpg")} type="image/webp" sizes={sizes} />
+      <source srcSet={webpSrcSet("/images/novel-cover-2.jpg")} type="image/webp" sizes={sizes} />
       <img
-        src="/images/novel-cover.jpg"
+        src="/images/novel-cover-2.jpg"
         alt={ALT}
         width={1200}
         height={1800}
