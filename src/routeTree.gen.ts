@@ -22,6 +22,7 @@ import { Route as MakeOneRouteImport } from './routes/make-one'
 import { Route as MissionsRouteImport } from './routes/missions'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as ApiMcpRouteImport } from './routes/api.mcp'
 import { Route as ArchiveIndexRouteImport } from './routes/archive.index'
 import { Route as ArchiveIdRouteImport } from './routes/archive.$id'
 import { Route as BetaApplyRouteImport } from './routes/beta_.apply'
@@ -29,6 +30,7 @@ import { Route as ChaptersIndexRouteImport } from './routes/chapters.index'
 import { Route as ChaptersSlugRouteImport } from './routes/chapters.$slug'
 import { Route as CrewIndexRouteImport } from './routes/crew.index'
 import { Route as CrewIdRouteImport } from './routes/crew.$id'
+import { Route as ApiCiteSplatRouteImport } from './routes/api.cite.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -95,6 +97,11 @@ const TimelineRoute = TimelineRouteImport.update({
   path: '/timeline',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArchiveIndexRoute = ArchiveIndexRouteImport.update({
   id: '/archive/',
   path: '/archive/',
@@ -130,6 +137,11 @@ const CrewIdRoute = CrewIdRouteImport.update({
   path: '/crew/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCiteSplatRoute = ApiCiteSplatRouteImport.update({
+  id: '/api/cite/$',
+  path: '/api/cite/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -145,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/archive/$id': typeof ArchiveIdRoute
   '/beta/apply': typeof BetaApplyRoute
   '/chapters/$slug': typeof ChaptersSlugRoute
@@ -152,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/archive/': typeof ArchiveIndexRoute
   '/chapters/': typeof ChaptersIndexRoute
   '/crew/': typeof CrewIndexRoute
+  '/api/cite/$': typeof ApiCiteSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -167,6 +181,7 @@ export interface FileRoutesByTo {
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/archive/$id': typeof ArchiveIdRoute
   '/beta/apply': typeof BetaApplyRoute
   '/chapters/$slug': typeof ChaptersSlugRoute
@@ -174,6 +189,7 @@ export interface FileRoutesByTo {
   '/archive': typeof ArchiveIndexRoute
   '/chapters': typeof ChaptersIndexRoute
   '/crew': typeof CrewIndexRoute
+  '/api/cite/$': typeof ApiCiteSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -190,6 +206,7 @@ export interface FileRoutesById {
   '/missions': typeof MissionsRoute
   '/sources': typeof SourcesRoute
   '/timeline': typeof TimelineRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/archive/$id': typeof ArchiveIdRoute
   '/beta_/apply': typeof BetaApplyRoute
   '/chapters/$slug': typeof ChaptersSlugRoute
@@ -197,6 +214,7 @@ export interface FileRoutesById {
   '/archive/': typeof ArchiveIndexRoute
   '/chapters/': typeof ChaptersIndexRoute
   '/crew/': typeof CrewIndexRoute
+  '/api/cite/$': typeof ApiCiteSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -214,6 +232,7 @@ export interface FileRouteTypes {
     | '/missions'
     | '/sources'
     | '/timeline'
+    | '/api/mcp'
     | '/archive/$id'
     | '/beta/apply'
     | '/chapters/$slug'
@@ -221,6 +240,7 @@ export interface FileRouteTypes {
     | '/archive/'
     | '/chapters/'
     | '/crew/'
+    | '/api/cite/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -236,6 +256,7 @@ export interface FileRouteTypes {
     | '/missions'
     | '/sources'
     | '/timeline'
+    | '/api/mcp'
     | '/archive/$id'
     | '/beta/apply'
     | '/chapters/$slug'
@@ -243,6 +264,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/chapters'
     | '/crew'
+    | '/api/cite/$'
   id:
     | '__root__'
     | '/'
@@ -258,6 +280,7 @@ export interface FileRouteTypes {
     | '/missions'
     | '/sources'
     | '/timeline'
+    | '/api/mcp'
     | '/archive/$id'
     | '/beta_/apply'
     | '/chapters/$slug'
@@ -265,6 +288,7 @@ export interface FileRouteTypes {
     | '/archive/'
     | '/chapters/'
     | '/crew/'
+    | '/api/cite/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -281,6 +305,7 @@ export interface RootRouteChildren {
   MissionsRoute: typeof MissionsRoute
   SourcesRoute: typeof SourcesRoute
   TimelineRoute: typeof TimelineRoute
+  ApiMcpRoute: typeof ApiMcpRoute
   ArchiveIdRoute: typeof ArchiveIdRoute
   BetaApplyRoute: typeof BetaApplyRoute
   ChaptersSlugRoute: typeof ChaptersSlugRoute
@@ -288,6 +313,7 @@ export interface RootRouteChildren {
   ArchiveIndexRoute: typeof ArchiveIndexRoute
   ChaptersIndexRoute: typeof ChaptersIndexRoute
   CrewIndexRoute: typeof CrewIndexRoute
+  ApiCiteSplatRoute: typeof ApiCiteSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -383,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TimelineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/archive/': {
       id: '/archive/'
       path: '/archive'
@@ -432,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CrewIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cite/$': {
+      id: '/api/cite/$'
+      path: '/api/cite/$'
+      fullPath: '/api/cite/$'
+      preLoaderRoute: typeof ApiCiteSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -449,6 +489,7 @@ const rootRouteChildren: RootRouteChildren = {
   MissionsRoute: MissionsRoute,
   SourcesRoute: SourcesRoute,
   TimelineRoute: TimelineRoute,
+  ApiMcpRoute: ApiMcpRoute,
   ArchiveIdRoute: ArchiveIdRoute,
   BetaApplyRoute: BetaApplyRoute,
   ChaptersSlugRoute: ChaptersSlugRoute,
@@ -456,6 +497,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchiveIndexRoute: ArchiveIndexRoute,
   ChaptersIndexRoute: ChaptersIndexRoute,
   CrewIndexRoute: CrewIndexRoute,
+  ApiCiteSplatRoute: ApiCiteSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
