@@ -55,7 +55,7 @@ ol,ul{margin:3pt 0 6pt 16pt;padding:0}
 <tr><td><code>/beta/apply</code> form</td><td>server function</td><td>Turnstile token</td><td>Per-IP limiter, server verify, owner + applicant email</td><td><code>lib/betaApply.ts</code>, <code>lib/turnstile.ts</code></td></tr>
 <tr><td><code>/api/cite/*</code></td><td>GET, OPTIONS</td><td>none (public, read-only)</td><td>CORS *, 120 req/min/IP, 1 h edge cache</td><td><code>lib/cite/api.ts</code></td></tr>
 <tr><td><code>/api/mcp</code></td><td>POST (JSON-RPC)</td><td>none (public, read-only)</td><td>Same limiter, 20 kB body cap, 20-message batch cap</td><td><code>lib/cite/api.ts</code></td></tr>
-<tr><td><code>/admin</code></td><td>GET</td><td>GitHub login (Sveltia)</td><td>Excluded from site CSP. Loads <code>@sveltia/cms@0.227.2</code> from unpkg (version pinned, no integrity hash), so that script runs on a page holding the curator's GitHub token. Commits to repo</td><td><code>public/admin</code></td></tr></table>
+<tr><td><code>/admin</code></td><td>GET</td><td>GitHub login (Sveltia)</td><td>Excluded from site CSP. Loads <code>@sveltia/cms@0.227.2</code> from unpkg (version pinned, with a SHA-384 subresource-integrity hash), so that script runs on a page holding the curator's GitHub token. Commits to repo</td><td><code>public/admin</code></td></tr></table>
 
 <h2>5. Data and integrity architecture</h2>
 <pre>
@@ -109,7 +109,7 @@ ol,ul{margin:3pt 0 6pt 16pt;padding:0}
 <tr><td>4</td><td>Template residue: <code>migrations/auth</code>, <code>db.ts</code>, <code>multiplayer</code>, <code>app-data</code>, <code>GROK_*</code> not on the live path; candidates for removal</td><td>Cleanup</td></tr>
 <tr><td>5</td><td>Curator token should be a single-repo fine-grained token; 2FA on GitHub, Vercel, Cloudflare, Resend, registrar</td><td>Owner action</td></tr>
 <tr><td>6</td><td>Closed 11 Dec 2026: a live submission passed Turnstile and both emails (owner and applicant) were delivered; a real application has since arrived by the same path</td><td>Closed</td></tr>
-<tr><td>7</td><td>Curator page loads a third-party script (unpkg) without a subresource-integrity hash or a vendored copy; consider vendoring the pinned build or adding SRI</td><td>Open</td></tr>
+<tr><td>7</td><td>Curator page loads a third-party script (unpkg). Mitigated 14 Dec 2026 with a pinned version and an SRI hash; a new version needs a new hash. Vendoring a copy would remove the remaining dependency on unpkg</td><td>Mitigated</td></tr>
 <tr><td>8</td><td>Prettier drift on 5 files on <code>main</code></td><td>Cosmetic</td></tr>
 <tr><td>9</td><td>Sibling system Museumwright holds the same header set on branch only; not merged</td><td>Open</td></tr></table>
 </body></html>
