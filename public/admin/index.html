@@ -8,13 +8,8 @@
     <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
   </head>
   <body>
-    <!-- Sveltia CMS, pinned: a new release is taken on purpose, after checking the config still loads. -->
-    <!-- The integrity hash is the SHA-384 of dist/sveltia-cms.js in the npm package for this exact version; a new version needs a new hash. -->
-    <script
-      src="https://unpkg.com/@sveltia/cms@0.227.2/dist/sveltia-cms.js"
-      integrity="sha384-gCr3f3RuJYg6+sIiMAg2eO1+YeXswqgZAF7gmS1lggpTauAbv+2yFhIX8gol7JCy"
-      crossorigin="anonymous"
-    ></script>
+    <!-- Sveltia CMS, vendored (public/admin/vendor/README.md): a new release is taken on purpose, after checking the config still loads. -->
+    <script src="/admin/vendor/sveltia-cms-0.227.2.js"></script>
     <!-- Entry previews in the museum's own type and colours. -->
     <script>
       window.CMS?.registerPreviewStyle("/admin/preview.css");
