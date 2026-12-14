@@ -1,4 +1,5 @@
 import { chapters } from "../../data/chapters.ts";
+import { discrepancies } from "../../data/discrepancies.ts";
 import { crew } from "../../data/crew.ts";
 import { missions } from "../../data/missions.ts";
 import { photoList, photos } from "../../data/photos.ts";
@@ -40,7 +41,7 @@ function pushBlock(
   });
 }
 
-/** One record per paragraph, plate, person, mission, timeline entry, and source block. */
+/** One record per paragraph, plate, person, mission, timeline entry, disagreement, and source block. */
 export function buildSearchIndex(): SearchRecord[] {
   const records: SearchRecord[] = [];
   let order = 0;
@@ -118,6 +119,27 @@ export function buildSearchIndex(): SearchRecord[] {
       titleText: `${event.title} ${event.date}`,
       body: event.body,
       href: `/timeline#${event.id}`,
+    });
+  }
+
+  records.push({
+    group: "bothstand",
+    order: order++,
+    type: "Register",
+    title: "Both Stand",
+    titleText: "Both Stand the register of disagreements",
+    body: "Every place the book leaves two records in disagreement, and does not settle it.",
+    href: "/both-stand",
+  });
+  for (const entry of discrepancies) {
+    records.push({
+      group: "bothstand",
+      order: order++,
+      type: "Both Stand",
+      title: entry.title,
+      titleText: entry.title,
+      body: [...(entry.claims ?? []), entry.note ?? "", entry.close].filter(Boolean).join(" "),
+      href: `/both-stand#${entry.id}`,
     });
   }
 

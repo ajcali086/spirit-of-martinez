@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { chapters } from "../../data/chapters.ts";
+import { discrepancies } from "../../data/discrepancies.ts";
 import { photoList, photos } from "../../data/photos.ts";
 import { buildSearchIndex } from "./corpus.ts";
 import { excerpt } from "./excerpt.ts";
@@ -71,4 +72,44 @@ test("an excerpt keeps the match and stays near 180 characters", () => {
   assert.ok(cut.text.length <= 190);
   assert.ok(cut.markStart >= 0);
   assert.match(cut.text.slice(cut.markStart, cut.markEnd), /Chemnitz/);
+});
+
+test("the Both Stand register can be found by its name", () => {
+  const groups = searchRecords(buildSearchIndex(), "Both Stand");
+  const reg = groups.find((g) => g.id === "bothstand");
+  assert.ok(reg);
+  assert.equal(reg.hits[0].href, "/both-stand");
+});
+
+test("a register entry is found by its own words", () => {
+  const index = buildSearchIndex();
+  const entry = discrepancies[0];
+  const groups = searchRecords(index, entry.title);
+  assert.ok(groups.find((g) => g.id === "bothstand")?.hits.some((h) => h.href === `/both-stand#${entry.id}`));
+});
+
+test("words that are not a phrase still match, after the phrase matches", () => {
+  const index = buildSearchIndex();
+  const groups = searchRecords(index, "calicura frank");
+  assert.ok(groups.length > 0, "word order does not matter");
+  const phrase = searchRecords(index, "Frank Calicura");
+  const first = phrase.find((g) => g.id === "chapters")!;
+  assert.ok(first.hits.every((h, i, a) => i === 0 || a[i - 1].rank <= h.rank));
+  assert.deepEqual(searchRecords(index, "zzqx frank"), []);
+});
+
+test("a group shows five until it is expanded, and the total is always honest", () => {
+  const index = buildSearchIndex();
+  const closed = searchRecords(index, "Frank Calicura").find((g) => g.id === "chapters")!;
+  assert.equal(closed.hits.length, 5);
+  assert.ok(closed.total > 5);
+  const open = searchRecords(index, "Frank Calicura", new Set(["chapters"])).find((g) => g.id === "chapters")!;
+  assert.equal(open.hits.length, open.total);
+  assert.equal(open.total, closed.total);
+});
+
+test("an excerpt marks a word when the phrase is not there", () => {
+  const cut = excerpt("The crew flew out of Horham on the third of March.", "march horham");
+  assert.ok(cut.markStart >= 0);
+  assert.match(cut.text.slice(cut.markStart, cut.markEnd), /Horham/);
 });

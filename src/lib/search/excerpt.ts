@@ -1,5 +1,5 @@
 import { splitSentences } from "../../data/cues.ts";
-import { normalizeWithMap } from "./normalize.ts";
+import { findMatch, normalizeWithMap } from "./normalize.ts";
 
 const LIMIT = 180;
 
@@ -19,11 +19,11 @@ export function excerpt(body: string, query: string, limit = LIMIT): Excerpt {
   if (!clean) return { text: "", markStart: -1, markEnd: -1 };
   const q = normalizeWithMap(query).text;
   const { text: norm, map } = normalizeWithMap(clean);
-  const at = q.length >= 2 ? norm.indexOf(q) : -1;
-  if (at < 0) return windowOf(clean, 0, Math.min(clean.length, limit), -1, -1, limit);
+  const found = q.length >= 2 ? findMatch(norm, q) : null;
+  if (!found) return windowOf(clean, 0, Math.min(clean.length, limit), -1, -1, limit);
 
-  const origStart = map[at];
-  const origEnd = map[at + q.length - 1] + 1;
+  const origStart = map[found.at];
+  const origEnd = map[found.at + found.len - 1] + 1;
   const span = sentenceSpan(clean, origStart);
   if (span.text.length <= limit) {
     const lead = span.start > 0;
