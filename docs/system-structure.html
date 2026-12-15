@@ -57,7 +57,7 @@ ol,ul{margin:3pt 0 6pt 16pt;padding:0}
 <tr><td><code>/beta/apply</code> form</td><td>server function</td><td>Turnstile token</td><td>Per-IP limiter, server verify, owner + applicant email</td><td><code>lib/betaApply.ts</code>, <code>lib/turnstile.ts</code></td></tr>
 <tr><td><code>/api/cite/*</code></td><td>GET, OPTIONS</td><td>none (public, read-only)</td><td>CORS *, 120 req/min/IP, 1 h edge cache</td><td><code>lib/cite/api.ts</code></td></tr>
 <tr><td><code>/api/mcp</code></td><td>POST (JSON-RPC)</td><td>none (public, read-only)</td><td>Same limiter, 20 kB body cap, 20-message batch cap</td><td><code>lib/cite/api.ts</code></td></tr>
-<tr><td><code>/admin</code></td><td>GET</td><td>GitHub login (Sveltia)</td><td>Excluded from site CSP. Serves a vendored, unmodified copy of <code>@sveltia/cms@0.227.2</code> from this repository (no third-party script host), and that script runs on a page holding the curator's GitHub token. Commits to repo</td><td><code>public/admin</code></td></tr></table>
+<tr><td><code>/admin</code></td><td>GET</td><td>GitHub login (Sveltia)</td><td>Excluded from site CSP. Serves a vendored, unmodified copy of <code>@sveltia/cms@0.227.2</code> from this repository (no third-party script host for editing; optional widgets such as the map still fetch from unpkg when used), and that script runs on a page holding the curator's GitHub token. Commits to repo</td><td><code>public/admin</code></td></tr></table>
 
 <h2>5. Data and integrity architecture</h2>
 <pre>
@@ -204,7 +204,7 @@ ol,ul{margin:3pt 0 6pt 16pt;padding:0}
 <h2>B10. Audit findings to carry forward</h2>
 <table><tr><th>#</th><th>Item</th><th>Type</th></tr>
 <tr><td>B1</td><td>The box listens on all interfaces over plain HTTP by default (<code>0.0.0.0</code>); the passcode and session cookie cross the LAN unencrypted. Use only on a trusted network, or bind to <code>127.0.0.1</code> or put TLS in front</td><td>Design limitation</td></tr>
-<tr><td>B2</td><td>A generated museum's <code>/admin</code> loads Sveltia from unpkg, unpinned by hash and vendoring, and that page holds the curator's GitHub token (the same issue closed on Spirit of Martinez). Vendor it in the template</td><td>Open</td></tr>
+<tr><td>B2</td><td>A generated museum's <code>/admin</code> loaded Sveltia from unpkg while holding the curator's GitHub token. Vendored in the template on 15 Dec 2026 (script and its react-dom chunk, held byte-equal to the npm package by a test)</td><td>Closed</td></tr>
 <tr><td>B3</td><td>Generated museum <code>/admin</code> uses a classic token with <code>repo</code> scope; a fine-grained single-repo token is safer</td><td>Open</td></tr>
 <tr><td>B4</td><td>Citation API has no rate limit and no live form on static hosts (Vercel gets <code>cite.json</code> only)</td><td>Known limitation</td></tr>
 <tr><td>B5</td><td>The box's citation core is a byte-for-byte copy of the template's, held equal by a test; two copies is a drift risk if the test is removed</td><td>Design note</td></tr>
