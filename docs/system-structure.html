@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Spirit of Martinez: System Structure Baseline</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>System Structure Baseline: Spirit of Martinez and Museumwright</title>
 <style>
 @page{size:Letter;margin:16mm}
 body{font:10.5pt/1.45 Georgia,serif;color:#1c1a16;max-width:7.6in;margin:0 auto}
@@ -12,8 +12,10 @@ code{font:9pt Menlo,Consolas,monospace}
 .note{border-left:3px solid #8a6d2f;padding:2pt 8pt;background:#faf6e8;font-size:9.5pt;break-inside:avoid}
 ol,ul{margin:3pt 0 6pt 16pt;padding:0}
 </style></head><body>
-<h1>Spirit of Martinez: System Structure Baseline</h1>
-<div class="meta">For systems-engineering audit &middot; repository <code>ajcali086/spirit-of-martinez</code> &middot; production www.spiritofmartinez.com &middot; baseline = <code>main</code> after PR #55 (14 Dec 2026)</div>
+<h1>System Structure Baseline</h1>
+<div class="meta">For systems-engineering audit &middot; two systems, one document &middot; <b>Part A</b>: Spirit of Martinez (<code>ajcali086/spirit-of-martinez</code>, www.spiritofmartinez.com) &middot; <b>Part B</b>: Museumwright (<code>ajcali086/Museumwright</code>) &middot; baselines = <code>main</code> of each, 15 Dec 2026</div>
+<p><b>How the two relate.</b> Spirit of Martinez is the working museum. Museumwright is the tool that generates other museums from what Spirit of Martinez and the Angie pilot taught: the same folders, the same checks, the same honesty rules. They share a design, not code at runtime; every shared mechanism (frozen text, evidence quotes, Both Stand, the citation API) exists once in each and is described in both parts.</p>
+<h2 style="border:none;margin-top:6pt">Part A: Spirit of Martinez</h2>
 
 <h2>1. Purpose and boundary</h2>
 <p>A public, read-mostly documentary website for a nonfiction book about a WWII B-17 crew. The system's governing property is <b>text integrity</b>: published words are fingerprinted and frozen, every claim can be tied to evidence, and disagreements between sources are kept in the open rather than resolved. The system holds no user accounts and no production database.</p>
@@ -111,5 +113,102 @@ ol,ul{margin:3pt 0 6pt 16pt;padding:0}
 <tr><td>6</td><td>Closed 11 Dec 2026: a live submission passed Turnstile and both emails (owner and applicant) were delivered; a real application has since arrived by the same path</td><td>Closed</td></tr>
 <tr><td>7</td><td>Curator page script (Sveltia CMS) is vendored in the repository; upgrades are deliberate and documented in <code>public/admin/vendor/README.md</code></td><td>Closed 14 Dec 2026</td></tr>
 <tr><td>8</td><td>Prettier drift on 5 files on <code>main</code></td><td>Cosmetic</td></tr>
-<tr><td>9</td><td>Sibling system Museumwright holds the same header set on branch only; not merged</td><td>Open</td></tr></table>
+<tr><td>9</td><td>Museumwright's security headers and citation API were merged to its <code>main</code> on 15 Dec 2026 (see Part B)</td><td>Closed</td></tr></table>
+
+<h2 style="border:none;margin-top:28pt;break-before:page">Part B: Museumwright</h2>
+<h2>B1. Purpose and boundary</h2>
+<p>A command-line tool (<code>mw</code>) and a small server (<code>mw serve</code>, the "museum box") that build a museum's archive as plain JSON folders: pulling web pages, reading files and PDFs, claiming permanent IDs, queueing machine proposals for a human to decide. It is not a database, theme or service. <b>Governing property:</b> the machine proposes, the human disposes; no proposal reaches a visitor, and nothing the museum says is invented.</p>
+<table><tr><th>Inside the boundary</th><th>Outside</th></tr>
+<tr><td><code>mw</code> CLI, box server and curator's desk, the generated museum template (<code>structure/</code>), the museum check, the citation core</td>
+<td>GitHub (sync, CI, the generated museum's Sveltia sign-in) &middot; Vercel (optional static hosting of a generated museum) &middot; an optional local language model at <code>MW_MODEL_URL</code> (names only) &middot; poppler for PDFs &middot; unpkg (generated museum's <code>/admin</code> script)</td></tr></table>
+
+<h2>B2. Context view</h2>
+<pre>
+ Curator (phone / laptop on the LAN)            Visitor (LAN or web)         AI assistant
+        | passcode, cookie                          | read only                  | read only
+        v                                           v                            v
+ +----------------------- mw serve (the box) -------------------------------------------+
+ |  /desk/  desk page + /desk/api   |  /  viewer (public slice)  |  /api/cite  /api/mcp |
+ +-------+-----------------------------------------------------------------------------+
+         |  plans -> check:model -> write files -> rebuild slice -> git commit
+         v
+ museum repository (folders = the model)  <--- mw new / pull / add (CLI, same writers)
+         |  mw sync (fast-forward only, token as a one-shot header)
+         v
+ GitHub  --Vercel-->  static viewer + public/data/museum.json + cite.json  (no live API)
+</pre>
+
+<h2>B3. Layered structure</h2>
+<table><tr><th>Layer</th><th>Location</th><th>Responsibility</th></tr>
+<tr><td>Entry</td><td><code>bin/mw.mjs</code>, <code>src/cli.ts</code></td><td>Five commands plus doctor; runs <code>src</code> under type stripping in a checkout, <code>dist</code> when installed</td></tr>
+<tr><td>Intake</td><td><code>src/fetch.ts</code>, <code>extract.ts</code>, <code>pdf.ts</code>, <code>pull.ts</code>, <code>batch.ts</code></td><td>One GET per URL, no cookies, no scripts run; extraction keeps words verbatim; PDFs via poppler</td></tr>
+<tr><td>Proposals</td><td><code>src/propose.ts</code>, <code>kinds.ts</code></td><td>Seven proposal kinds (text, name, contradiction, question, gap, duplicate, link); each cites its spans; written only to the queue</td></tr>
+<tr><td>Writers</td><td><code>src/records.ts</code>, <code>init.ts</code>, <code>repo.ts</code>, <code>purity.ts</code></td><td>Claim IDs by input hash, write records, generate a museum from <code>structure/</code>, refuse content from other museums</td></tr>
+<tr><td>Box</td><td><code>src/serve/</code> (<code>server</code>, <code>auth</code>, <code>actions</code>, <code>edit</code>, <code>kinds</code>, <code>git</code>, <code>museum</code>, <code>cite</code>)</td><td>HTTP surface, sign-in, plan/check/keep/rollback, git, citation API</td></tr>
+<tr><td>Desk</td><td><code>desk/</code></td><td>The curator's page (no framework; no inline script)</td></tr>
+<tr><td>Template</td><td><code>structure/</code></td><td>What a generated museum contains: folders, check script, build script, viewer, Sveltia config, <code>vercel.json</code></td></tr>
+<tr><td>Build</td><td><code>dist/</code>, <code>tsconfig.build.json</code></td><td>The installed form of <code>src</code></td></tr></table>
+<p>About 3,600 lines of TypeScript in <code>src</code>, 20 test files. Runtime dependencies: <code>linkedom</code> (HTML parsing) and <code>yaml</code>, both pinned.</p>
+
+<h2>B4. Interfaces</h2>
+<table><tr><th>Interface</th><th>Auth</th><th>Controls</th></tr>
+<tr><td>CLI: <code>new</code>, <code>pull</code>, <code>add</code>, <code>desk</code>, <code>sync</code>, <code>doctor</code> (legacy: <code>init</code>, <code>batch</code>, <code>serve</code>)</td><td>local user</td><td>Commits only what the museum check lets stand; a refusal keeps nothing</td></tr>
+<tr><td>Box viewer <code>/</code>, <code>/data/*</code></td><td>none</td><td>Read-only; public slice only</td></tr>
+<tr><td>Desk <code>/desk/</code>, <code>/desk/api/*</code></td><td>passcode &rarr; session cookie</td><td>Every write needs the <code>x-mw-desk</code> header and same origin; 1 MB body cap; one write at a time (queue)</td></tr>
+<tr><td><code>/api/cite/*</code>, <code>/api/mcp</code></td><td>none</td><td>Read-only, open CORS, 20 kB body cap, public slice as last built; no rate limit (LAN use)</td></tr>
+<tr><td>Generated museum <code>/admin</code> (Sveltia)</td><td>GitHub token (classic, repo scope)</td><td>Excluded from the museum's CSP; commits straight to <code>main</code></td></tr></table>
+
+<h2>B5. Data and integrity architecture</h2>
+<pre>
+ src/model/records/<id>.json     one per image / document / log; passages [{id,text}], caption
+ src/model/entities, questions, both-stand, links.json, evidence.json, museum.json
+ src/data/corrections/<id>.json  THE QUEUE: everything the machine proposes (status proposed)
+ meta/sequences.json             IDs claimed, by input hash: a re-run claims nothing new
+ meta/tombstones.json            retired IDs: never reissued
+ public/data/museum.json         the PUBLIC SLICE: built from the folders above, never the queue
+ public/data/cite.json           citable spans: text, fingerprint, evidence, disagreements
+</pre>
+<table><tr><th>Invariant</th><th>Enforced by</th></tr>
+<tr><td>No proposal reaches a visitor: the slice lists only its own folders and strips <code>from_proposal</code></td><td><code>check:model</code> reads <code>public.ts</code> and the slice; the citation test proves a proposed correction is not citable</td></tr>
+<tr><td>A name proposal's span must contain the name; evidence quotes must be verbatim in their span; a kept name needs an anchored entity</td><td><code>check:model</code>, the box's plan step</td></tr>
+<tr><td>IDs are claimed once per input; retired IDs are never reused</td><td><code>sequences.json</code>, <code>tombstones.json</code>, check</td></tr>
+<tr><td>A generated museum holds nothing from the museums it was learned from</td><td>Purity rule: a grep of every generated file for 18 markers</td></tr>
+<tr><td>A change is kept only if the check passes afterwards; otherwise it is taken back</td><td><code>actions.ts</code> (plan, write, check, keep or roll back)</td></tr>
+<tr><td>Sync only fast-forwards; "both sides moved" is said, never merged silently</td><td><code>git.ts</code>, <code>mw sync</code></td></tr></table>
+
+<h2>B6. Build, test and release</h2>
+<ol><li>CI (<code>ci.yml</code>): poppler, <code>npm ci</code>, Chromium for the <code>/admin</code> test, typecheck, <code>npm test</code>. 132 tests at baseline; the generated museum's CI runs <code>check:model</code>.</li>
+<li>Release is the repository itself: installed with <code>npm install -g github:ajcali086/Museumwright-</code>; <code>prepare</code> compiles <code>dist/</code>. There is no registry package and no version tag beyond <code>0.1.0</code>.</li>
+<li>Vercel serves the repository's front page and a demo museum (<code>site-src</code>, <code>vercel.json</code>).</li></ol>
+
+<h2>B7. Security architecture</h2>
+<table><tr><th>Control</th><th>Where</th></tr>
+<tr><td>Desk sign-in: one passcode, scrypt-hashed, in a state directory outside the repository (mode 0600); first run needs a one-time setup code printed to the box's console; failed sign-ins back off up to 5 s each</td><td><code>auth.ts</code></td></tr>
+<tr><td>Session: 32 random bytes, HttpOnly + SameSite=Strict cookie scoped to <code>/desk</code>, held in memory, 12 h, a restart signs everyone out</td><td><code>auth.ts</code>, <code>server.ts</code></td></tr>
+<tr><td>Write guard: custom header + same-origin check on every non-GET</td><td><code>server.ts</code></td></tr>
+<tr><td>GitHub token passed as a one-shot <code>http.extraHeader</code>, never written into the repository's git config</td><td><code>git.ts</code></td></tr>
+<tr><td>Headers on every box response (nosniff, frame, referrer, COOP, CORP, permissions); desk page under a strict CSP; generated museum ships the same headers and a strict CSP (no <code>unsafe-inline</code>) for the viewer</td><td><code>server.ts</code>, <code>structure/vercel.json</code>, <code>headers.test.ts</code></td></tr>
+<tr><td>Path traversal guard on file serving; upload size caps</td><td><code>serveFile</code>, <code>readJson</code></td></tr>
+<tr><td>Intake is passive: no cookies, no scripts executed, one GET per file</td><td><code>fetch.ts</code></td></tr></table>
+
+<h2>B8. Configuration</h2>
+<table><tr><th>Name</th><th>Purpose</th></tr>
+<tr><td><code>MW_MODEL_URL</code> (default <code>http://127.0.0.1:8080</code>)</td><td>Optional local model that proposes names; absence is said in one line and everything else works</td></tr>
+<tr><td><code>HTTPS_PROXY</code> family, <code>NODE_USE_ENV_PROXY</code></td><td>Honoured by <code>bin/mw.mjs</code></td></tr>
+<tr><td><code>XDG_STATE_HOME</code></td><td>Where the desk's state lives</td></tr>
+<tr><td>Desk-stored GitHub repo and token</td><td>State directory, mode 0600; never in the repository</td></tr></table>
+
+<h2>B9. Verification baseline</h2>
+<p>132 tests passing (7 on citations); typecheck clean. Exercised end to end on 15 Dec 2026: <code>mw new</code>, <code>pull</code> (23 passages, 9 plates), <code>add</code> (photo and text), build (43 citable spans), <code>mw serve</code>, citation verdicts (exact, close, not-found), a desk sign-in and evidence save reflected live in the API, and the viewer loaded under the museum's strict CSP with no console errors. Not exercised: a PDF through <code>mw add</code>, real GitHub sync.</p>
+
+<h2>B10. Audit findings to carry forward</h2>
+<table><tr><th>#</th><th>Item</th><th>Type</th></tr>
+<tr><td>B1</td><td>The box listens on all interfaces over plain HTTP by default (<code>0.0.0.0</code>); the passcode and session cookie cross the LAN unencrypted. Use only on a trusted network, or bind to <code>127.0.0.1</code> or put TLS in front</td><td>Design limitation</td></tr>
+<tr><td>B2</td><td>A generated museum's <code>/admin</code> loads Sveltia from unpkg, unpinned by hash and vendoring, and that page holds the curator's GitHub token (the same issue closed on Spirit of Martinez). Vendor it in the template</td><td>Open</td></tr>
+<tr><td>B3</td><td>Generated museum <code>/admin</code> uses a classic token with <code>repo</code> scope; a fine-grained single-repo token is safer</td><td>Open</td></tr>
+<tr><td>B4</td><td>Citation API has no rate limit and no live form on static hosts (Vercel gets <code>cite.json</code> only)</td><td>Known limitation</td></tr>
+<tr><td>B5</td><td>The box's citation core is a byte-for-byte copy of the template's, held equal by a test; two copies is a drift risk if the test is removed</td><td>Design note</td></tr>
+<tr><td>B6</td><td>Sign-in failure back-off is a single counter for the box, not per client, so one attacker can slow the curator down</td><td>Known limitation</td></tr>
+<tr><td>B7</td><td>No versioning or registry release; installs track the repository's default branch</td><td>Open</td></tr>
+<tr><td>B8</td><td>PDF intake and live GitHub sync not covered by an end-to-end run</td><td>Test gap</td></tr></table>
 </body></html>
