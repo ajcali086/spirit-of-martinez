@@ -4,6 +4,7 @@ export type SearchGroupId =
   | "plates"
   | "crew"
   | "timeline"
+  | "bothstand"
   | "sources";
 
 export type SearchRecord = {
@@ -22,12 +23,15 @@ export type SearchRecord = {
 };
 
 export type SearchHit = SearchRecord & {
-  rank: 0 | 1;
+  /** 0 phrase in title, 1 phrase in body, 2 every word in title, 3 every word in body. */
+  rank: 0 | 1 | 2 | 3;
 };
 
 export type SearchGroup = {
   id: SearchGroupId;
   label: string;
+  /** Every match in the group. */
   total: number;
+  /** The matches shown: the first few, or all when the group is expanded. */
   hits: SearchHit[];
 };

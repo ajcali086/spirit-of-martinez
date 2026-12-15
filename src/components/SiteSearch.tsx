@@ -3,9 +3,9 @@ import { createPortal } from "react-dom";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { excerpt } from "@/lib/search/excerpt";
-import { isTypingTarget, normalizeWithMap } from "@/lib/search/normalize";
+import { findMatch, isTypingTarget, normalizeWithMap } from "@/lib/search/normalize";
 import { flattenHits, resultCount, searchRecords } from "@/lib/search/query";
-import type { SearchRecord } from "@/lib/search/types";
+import type { SearchGroupId, SearchRecord } from "@/lib/search/types";
 import { cn } from "@/lib/utils";
 
 const DEBOUNCE_MS = 150;
@@ -18,10 +18,10 @@ function Marked({ text, query }: { text: string; query: string }) {
   const q = normalizeWithMap(query).text;
   if (q.length < 2) return <>{text}</>;
   const { text: norm, map } = normalizeWithMap(text);
-  const at = norm.indexOf(q);
-  if (at < 0) return <>{text}</>;
-  const start = map[at];
-  const end = map[at + q.length - 1] + 1;
+  const found = findMatch(norm, q);
+  if (!found) return <>{text}</>;
+  const start = map[found.at];
+  const end = map[found.at + found.len - 1] + 1;
   return (
     <>
       {text.slice(0, start)}
@@ -80,9 +80,10 @@ export function SiteSearch({
     return () => window.removeEventListener("som-close-chrome", close);
   }, []);
 
+  const [expanded, setExpanded] = useState<ReadonlySet<SearchGroupId>>(new Set());
   const groups = useMemo(
-    () => (records ? searchRecords(records, debounced) : []),
-    [records, debounced],
+    () => (records ? searchRecords(records, debounced, expanded) : []),
+    [records, debounced, expanded],
   );
   const flat = useMemo(() => flattenHits(groups), [groups]);
   const q = normalizeWithMap(debounced).text;
@@ -93,6 +94,7 @@ export function SiteSearch({
 
   useEffect(() => {
     setActive(0);
+    setExpanded(new Set());
   }, [debounced]);
 
   useEffect(() => {
@@ -261,6 +263,15 @@ export function SiteSearch({
                     );
                   })}
                 </ul>
+                {group.hits.length < group.total ? (
+                  <button
+                    type="button"
+                    className="mt-2 min-h-11 font-sans text-[0.68rem] tracking-[0.14em] text-brass uppercase underline-offset-4 hover:underline"
+                    onClick={() => setExpanded((prev) => new Set(prev).add(group.id))}
+                  >
+                    Showing {group.hits.length} of {group.total}. Show all {group.total}
+                  </button>
+                ) : null}
               </section>
             ))}
           </div>
